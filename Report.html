@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benenice Admin – Reports</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <!-- Root page links: shared/styles/ owns the theme; homepage/assets/ owns the local fonts.
+       The unchanged logo is shared at shared/assets/images/benenice-wordmark.png (filename case matters).
+       Sidebar page links are root siblings; these asset folders are not backend routes. -->
+  <link rel="preload" href="shared/assets/fonts/blue-winter-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="shared/assets/fonts/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/styles/foundation.css?v=client-brand-1">
+  <link rel="stylesheet" href="shared/styles/admin.css?v=client-brand-1">
+</head>
+<body class="admin-page page-reports">
+
+  <!-- Sidebar Drawer -->
+  <aside class="sidebar" id="adminSidebar" aria-label="Admin navigation" inert>
+    <a href="#" class="sidebar__brand" aria-label="Benenice Home">
+      <img src="shared/assets/images/benenice-wordmark.png" alt="Benenice" class="sidebar__logo" />
+    </a>
+
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+        <li>
+          <a href="MenuManagement.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            <span>Menu Management</span>
+          </a>
+        </li>
+        <li>
+          <a href="Order.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8.5 12a3.5 3.5 0 0 0 7 0"/></svg>
+            <span>Orders</span>
+          </a>
+        </li>
+        <li>
+          <a href="Report.html" class="sidebar__link sidebar__link--active" aria-current="page">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V4M18 20V10"/></svg>
+            <span>Reports</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </li>
+        <li>
+        <a href="PickupSchedule.html" class="sidebar__link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Pick-up Schedule</span>
+        </a>
+        </li>
+      </ul>
+    </nav>
+
+    <a href="#" class="sidebar__logout" aria-label="Log out" title="Log out">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    </a>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="appShell">
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="navbar__left">
+      <button type="button" class="navbar__icon-btn" id="sidebarToggle" aria-label="Open sidebar" aria-controls="adminSidebar" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#" class="navbar__brand" aria-label="Benenice Home">
+        <img src="shared/assets/images/benenice-wordmark.png" alt="Benenice" class="navbar__logo" />
+      </a>
+    </div>
+
+    <div class="navbar__right">
+      <button type="button" class="navbar__icon-btn" aria-label="Notifications" title="Notifications (Placeholder)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+
+      <div class="navbar__profile" role="button" tabindex="0" title="Admin Menu (Placeholder)">
+        <div class="navbar__avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <span class="navbar__username">Admin</span>
+        <svg class="navbar__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="orders-page">
+
+    <!-- Header -->
+    <section class="orders-header">
+      <div class="orders-header__text">
+        <h1 class="orders-header__title">Sales &amp; Order Reports</h1>
+        <p class="orders-header__subtitle">Computed directly from your recorded customer orders.</p>
+      </div>
+
+      <div class="orders-header__actions">
+        <select id="yearFilter" class="form-select" aria-label="Select report year"></select>
+
+        <button type="button" id="refreshBtn" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>Refresh</span>
+        </button>
+
+        <button type="button" id="exportBtn" class="btn btn--primary" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary KPI Cards -->
+    <section class="stats-grid" aria-label="Sales Summary">
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="totalRevenue">–</span>
+          <span class="stat-card__label">Generated Revenue</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="totalOrders">–</span>
+          <span class="stat-card__label">Total Orders</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--amber">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="completedOrders">–</span>
+          <span class="stat-card__label">Completed Orders</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--dark">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 20v-7M12 20V4M18 20V10"></path>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="avgOrderValue">–</span>
+          <span class="stat-card__label">Avg. Order Value</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Charts Grid (Line Graph + Pie Chart) -->
+    <section class="charts-grid" aria-label="Sales Charts">
+      
+      <!-- Line Graph: Monthly Revenue & Order Count -->
+      <article class="chart-card">
+        <header class="chart-card__header">
+          <div>
+            <h2 class="chart-card__title">Monthly Revenue &amp; Orders</h2>
+            <p class="chart-card__subtitle">Completed revenue (₱) vs. order count per month</p>
+          </div>
+        </header>
+        <div class="chart-card__body">
+          <canvas id="revenueLineChart" aria-label="Monthly revenue and orders line chart"></canvas>
+          <div class="chart-empty" id="lineChartEmpty">
+            <span>No orders found yet. Orders recorded in Order.html will appear here automatically.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pie / Doughnut Chart -->
+      <article class="chart-card">
+        <header class="chart-card__header">
+          <div>
+            <h2 class="chart-card__title">Order Breakdown</h2>
+            <p class="chart-card__subtitle" id="pieChartSubtitle">Revenue share by payment method</p>
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Pie chart breakdown metric">
+            <button type="button" class="segmented-control__btn" data-pie-mode="payment" aria-pressed="true">Payment</button>
+            <button type="button" class="segmented-control__btn" data-pie-mode="status" aria-pressed="false">Status</button>
+            <button type="button" class="segmented-control__btn" data-pie-mode="category" aria-pressed="false">Category</button>
+          </div>
+        </header>
+        <div class="chart-card__body">
+          <canvas id="breakdownPieChart" aria-label="Order breakdown pie chart"></canvas>
+          <div class="chart-empty" id="pieChartEmpty">
+            <span>No breakdown data available yet.</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Monthly Breakdown Table -->
+    <section aria-label="Monthly Breakdown">
+      <div class="section-heading">
+        <h2 class="section-heading__title">Monthly Performance Breakdown</h2>
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Monthly report table">
+          <table class="orders-table" id="reportsTable">
+            <thead>
+              <tr>
+                <th scope="col">Month</th>
+                <th scope="col">Total Orders</th>
+                <th scope="col">Completed</th>
+                <th scope="col">Pending</th>
+                <th scope="col">Cancelled</th>
+                <th scope="col">Items Sold</th>
+                <th scope="col">Generated Revenue</th>
+              </tr>
+            </thead>
+            <tbody id="reportsTableBody" aria-live="polite"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <script>
+// Backend handoff: this root page keeps its existing inline controller and DOM IDs.
+// Relative page links use root sibling filenames; browser storage keys are shared by origin.
+// Customer menu/cart demo state is separate from these admin localStorage records.
+'use strict';
+
+/* ==========================================================================
+1. CONSTANTS & STORAGE KEYS
+   Shared localStorage keys so Order.html, MenuManagement.html, and Reports.html
+   stay synced even without a database yet.
+   ========================================================================== */
+const ORDERS_STORAGE_KEY = 'benenice_orders';
+const MENU_STORAGE_KEY = 'benenice_menu';
+
+const MONTH_NAMES = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+const PAYMENT_LABELS = { gcash: 'GCash', cod: 'Pick Up', card: 'Card' };
+const STATUS_LABELS = { pending: 'Pending', completed: 'Completed', cancelled: 'Cancelled' };
+const CATEGORY_LABELS = { main: 'Main Dish', pastry: 'Pastry', pasta: 'Pasta' };
+
+// Visual settings only: chart data, scales, callbacks and events stay unchanged.
+const chartTokens = getComputedStyle(document.documentElement);
+const CHART_THEME = {
+  purple: chartTokens.getPropertyValue('--deep-purple').trim(),
+  positive: chartTokens.getPropertyValue('--positive').trim(),
+  pending: chartTokens.getPropertyValue('--pending').trim(),
+  danger: chartTokens.getPropertyValue('--danger').trim(),
+  ink: chartTokens.getPropertyValue('--ink').trim(),
+  muted: chartTokens.getPropertyValue('--muted').trim(),
+  line: chartTokens.getPropertyValue('--line').trim(),
+  surface: chartTokens.getPropertyValue('--surface').trim(),
+  fill: chartTokens.getPropertyValue('--pale-lavender').trim(),
+  font: chartTokens.getPropertyValue('--body').trim(),
+};
+const CHART_PALETTE = [CHART_THEME.purple, CHART_THEME.positive, CHART_THEME.pending, CHART_THEME.danger, CHART_THEME.ink];
+
+/* ==========================================================================
+2. LOCAL DATA ENGINE (Computes analytics directly from stored orders)
+   ========================================================================== */
+// Report data currently comes from the same origin's admin localStorage, not a report API.
+// Coordinate any future data-source change with MenuManagement.html and Order.html.
+// The Chart.js URL in the head loads a chart library only; it is not a business-data endpoint.
+function readStoredList(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error(`Failed to read ${key} from localStorage:`, error);
+    return [];
+  }
+}
+
+const getOrderSubtotal = (item) => (Math.round(Number(item.unitPrice || 0) * 100) * Number(item.quantity || 0)) / 100;
+const getOrderTotal = (order) =>
+  (order.items || []).reduce((sum, item) => sum + Math.round(getOrderSubtotal(item) * 100), 0) / 100;
+const getOrderItemCount = (order) =>
+  (order.items || []).reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+
+function getManilaYearAndMonth(isoDate) {
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return null;
+  const parts = new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'numeric',
+    timeZone: 'Asia/Manila',
+  }).formatToParts(date);
+  const year = Number(parts.find((p) => p.type === 'year')?.value);
+  const month = Number(parts.find((p) => p.type === 'month')?.value);
+  return year && month ? { year, month } : null;
+}
+
+function computeReportFromOrders(orders, menuItems, selectedYear) {
+  // Build a quick lookup map from item name -> category using MenuManagement data
+  const categoryByItemName = new Map(
+    menuItems.map((m) => [String(m.name || '').trim().toLowerCase(), m.category])
+  );
+
+  // Filter orders matching the selected year
+  const yearOrders = orders.filter((order) => {
+    const ym = getManilaYearAndMonth(order.orderedAt);
+    return ym && ym.year === selectedYear;
+  });
+
+  // Initialize 12 months
+  const monthlyBuckets = Array.from({ length: 12 }, (_, idx) => ({
+    month: idx + 1,
+    totalOrders: 0,
+    completedOrders: 0,
+    pendingOrders: 0,
+    cancelledOrders: 0,
+    itemsSold: 0,
+    revenue: 0,
+  }));
+
+  const paymentTotals = new Map();
+  const statusCounts = new Map([
+    ['Completed', 0],
+    ['Pending', 0],
+    ['Cancelled', 0],
+  ]);
+  const categoryTotals = new Map();
+
+  let totalRevenue = 0;
+  let completedCount = 0;
+
+  yearOrders.forEach((order) => {
+    const ym = getManilaYearAndMonth(order.orderedAt);
+    const bucket = monthlyBuckets[ym.month - 1];
+    const orderTotal = getOrderTotal(order);
+    const itemCount = getOrderItemCount(order);
+
+    bucket.totalOrders += 1;
+
+    const statusLabel = STATUS_LABELS[order.status] ?? order.status;
+    statusCounts.set(statusLabel, (statusCounts.get(statusLabel) || 0) + 1);
+
+    if (order.status === 'completed') {
+      bucket.completedOrders += 1;
+      bucket.itemsSold += itemCount;
+      bucket.revenue = Math.round((bucket.revenue + orderTotal) * 100) / 100;
+
+      totalRevenue = Math.round((totalRevenue + orderTotal) * 100) / 100;
+      completedCount += 1;
+
+      const payLabel = PAYMENT_LABELS[order.paymentMethod] ?? order.paymentMethod ?? 'Other';
+      paymentTotals.set(payLabel, Math.round(((paymentTotals.get(payLabel) || 0) + orderTotal) * 100) / 100);
+
+      (order.items || []).forEach((item) => {
+        const key = String(item.name || '').trim().toLowerCase();
+        const rawCat = item.category || categoryByItemName.get(key) || 'uncategorized';
+        const catLabel = CATEGORY_LABELS[rawCat] ?? (rawCat === 'uncategorized' ? 'Uncategorized' : rawCat);
+        const sub = getOrderSubtotal(item);
+        categoryTotals.set(catLabel, Math.round(((categoryTotals.get(catLabel) || 0) + sub) * 100) / 100);
+      });
+    } else if (order.status === 'pending') {
+      bucket.pendingOrders += 1;
+    } else if (order.status === 'cancelled') {
+      bucket.cancelledOrders += 1;
+    }
+  });
+
+  return {
+    hasAnyOrders: yearOrders.length > 0,
+    summary: {
+      totalRevenue,
+      totalOrders: yearOrders.length,
+      completedOrders: completedCount,
+      avgOrderValue: completedCount > 0 ? totalRevenue / completedCount : 0,
+    },
+    monthly: monthlyBuckets,
+    byPayment: [...paymentTotals.entries()].map(([label, value]) => ({ label, value })),
+    byStatus: [...statusCounts.entries()]
+      .filter(([, count]) => count > 0)
+      .map(([label, value]) => ({ label, value })),
+    byCategory: [...categoryTotals.entries()].map(([label, value]) => ({ label, value })),
+  };
+}
+
+/* ==========================================================================
+3. FORMATTING & DOM HELPERS
+   ========================================================================== */
+const pesoFormat = new Intl.NumberFormat('en-PH', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+const formatPeso = (amount) => `₱${pesoFormat.format(Number(amount) || 0)}`;
+
+function createElement(tag, className = '', text = '') {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+/* ==========================================================================
+4. UI & CHARTS INITIALIZATION
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+
+  const yearFilter = $('yearFilter');
+  const refreshBtn = $('refreshBtn');
+  const exportBtn = $('exportBtn');
+  const tableBody = $('reportsTableBody');
+
+  const lineCanvas = $('revenueLineChart');
+  const lineEmpty = $('lineChartEmpty');
+  const pieCanvas = $('breakdownPieChart');
+  const pieEmpty = $('pieChartEmpty');
+  const pieSubtitle = $('pieChartSubtitle');
+  const pieToggleBtns = document.querySelectorAll('[data-pie-mode]');
+
+  let currentReport = null;
+  let pieMode = 'payment'; // 'payment' | 'status' | 'category'
+  let lineChartInstance = null;
+  let pieChartInstance = null;
+
+  function populateYearOptions(orders) {
+    const currentYear = new Date().getFullYear();
+    const years = new Set([currentYear]);
+    orders.forEach((order) => {
+      const ym = getManilaYearAndMonth(order.orderedAt);
+      if (ym) years.add(ym.year);
+    });
+
+    const previousSelection = Number(yearFilter.value) || currentYear;
+    const sortedYears = [...years].sort((a, b) => b - a);
+
+    yearFilter.replaceChildren(
+      ...sortedYears.map((yr) => {
+        const option = document.createElement('option');
+        option.value = String(yr);
+        option.textContent = `Year: ${yr}`;
+        option.selected = yr === previousSelection;
+        return option;
+      })
+    );
+  }
+
+  /* ----- KPI Cards ----- */
+  function renderStats() {
+    if (!currentReport || !currentReport.hasAnyOrders) {
+      document.querySelectorAll('[data-stat]').forEach((el) => {
+        el.textContent = '–';
+      });
+      return;
+    }
+
+    const { totalRevenue, totalOrders, completedOrders, avgOrderValue } = currentReport.summary;
+    const stats = {
+      totalRevenue: formatPeso(totalRevenue),
+      totalOrders: totalOrders.toLocaleString('en-PH'),
+      completedOrders: completedOrders.toLocaleString('en-PH'),
+      avgOrderValue: formatPeso(avgOrderValue),
+    };
+
+    document.querySelectorAll('[data-stat]').forEach((el) => {
+      el.textContent = stats[el.dataset.stat] ?? '–';
+    });
+  }
+
+  /* ----- Line Graph (Monthly Revenue & Order Count) ----- */
+  function renderLineChart() {
+    if (lineChartInstance) {
+      lineChartInstance.destroy();
+      lineChartInstance = null;
+    }
+
+    const hasData = Boolean(currentReport && currentReport.hasAnyOrders);
+    lineEmpty.hidden = hasData;
+    lineCanvas.hidden = !hasData;
+    if (!hasData || typeof Chart === 'undefined') return;
+
+    const labels = MONTH_NAMES.map((name) => name.slice(0, 3));
+    const revenues = currentReport.monthly.map((m) => m.revenue);
+    const totalOrderCounts = currentReport.monthly.map((m) => m.totalOrders);
+    const completedCounts = currentReport.monthly.map((m) => m.completedOrders);
+
+    lineChartInstance = new Chart(lineCanvas, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Generated Revenue (₱)',
+            data: revenues,
+            yAxisID: 'yRevenue',
+            borderColor: CHART_THEME.purple,
+            backgroundColor: CHART_THEME.fill,
+            borderWidth: 3,
+            pointBackgroundColor: CHART_THEME.purple,
+            pointBorderColor: CHART_THEME.surface,
+            pointBorderWidth: 2,
+            pointRadius: 4.5,
+            pointHoverRadius: 6.5,
+            fill: true,
+            tension: 0.35,
+          },
+          {
+            label: 'Number of Orders',
+            data: totalOrderCounts,
+            yAxisID: 'yOrders',
+            borderColor: CHART_THEME.positive,
+            backgroundColor: CHART_THEME.positive,
+            borderWidth: 2.5,
+            borderDash: [5, 4],
+            pointBackgroundColor: CHART_THEME.positive,
+            pointBorderColor: CHART_THEME.surface,
+            pointBorderWidth: 2,
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            fill: false,
+            tension: 0.35,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: {
+              usePointStyle: true,
+              pointStyle: 'circle',
+              font: { family: CHART_THEME.font, weight: '700', size: 12 },
+              color: CHART_THEME.ink,
+            },
+          },
+          tooltip: {
+            backgroundColor: CHART_THEME.ink,
+            titleFont: { family: CHART_THEME.font, weight: '700' },
+            bodyFont: { family: CHART_THEME.font, weight: '600' },
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: (ctx) => {
+                if (ctx.dataset.yAxisID === 'yRevenue') {
+                  return ` Revenue: ${formatPeso(ctx.parsed.y)}`;
+                }
+                const completed = completedCounts[ctx.dataIndex] ?? 0;
+                return ` Total Orders: ${ctx.parsed.y} (${completed} completed)`;
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              font: { family: CHART_THEME.font, weight: '600' },
+              color: CHART_THEME.muted,
+            },
+          },
+          yRevenue: {
+            type: 'linear',
+            position: 'left',
+            beginAtZero: true,
+            border: { display: false },
+            grid: { color: CHART_THEME.line },
+            ticks: {
+              font: { family: CHART_THEME.font, weight: '600' },
+              color: CHART_THEME.muted,
+              callback: (value) => `₱${Number(value).toLocaleString('en-PH')}`,
+            },
+          },
+          yOrders: {
+            type: 'linear',
+            position: 'right',
+            beginAtZero: true,
+            border: { display: false },
+            grid: { drawOnChartArea: false },
+            ticks: {
+              precision: 0,
+              font: { family: CHART_THEME.font, weight: '600' },
+              color: CHART_THEME.positive,
+            },
+          },
+        },
+      },
+    });
+  }
+
+  /* ----- Pie / Doughnut Chart ----- */
+  function renderPieChart() {
+    if (pieChartInstance) {
+      pieChartInstance.destroy();
+      pieChartInstance = null;
+    }
+
+    const subtitleMap = {
+      payment: 'Completed revenue share by payment method',
+      status: 'Order count share by order status',
+      category: 'Completed revenue share by menu category',
+    };
+    pieSubtitle.textContent = subtitleMap[pieMode];
+
+    const slices =
+      pieMode === 'payment'
+        ? currentReport?.byPayment ?? []
+        : pieMode === 'status'
+          ? currentReport?.byStatus ?? []
+          : currentReport?.byCategory ?? [];
+
+    const hasData = Boolean(currentReport && slices.length > 0);
+    pieEmpty.hidden = hasData;
+    pieCanvas.hidden = !hasData;
+    if (!hasData || typeof Chart === 'undefined') return;
+
+    pieChartInstance = new Chart(pieCanvas, {
+      type: 'doughnut',
+      data: {
+        labels: slices.map((s) => s.label),
+        datasets: [
+          {
+            data: slices.map((s) => s.value),
+            backgroundColor: slices.map((_, i) => CHART_PALETTE[i % CHART_PALETTE.length]),
+            borderColor: CHART_THEME.surface,
+            borderWidth: 3,
+            hoverOffset: 6,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              usePointStyle: true,
+              pointStyle: 'circle',
+              padding: 16,
+              font: { family: CHART_THEME.font, weight: '700', size: 12 },
+              color: CHART_THEME.ink,
+            },
+          },
+          tooltip: {
+            backgroundColor: CHART_THEME.ink,
+            titleFont: { family: CHART_THEME.font, weight: '700' },
+            bodyFont: { family: CHART_THEME.font, weight: '600' },
+            padding: 12,
+            cornerRadius: 10,
+            callbacks: {
+              label: (ctx) => {
+                const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                const val = Number(ctx.parsed);
+                const pct = total > 0 ? ((val / total) * 100).toFixed(1) : '0.0';
+                const formatted = pieMode === 'status' ? `${val} orders` : formatPeso(val);
+                return ` ${formatted} (${pct}%)`;
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
+  /* ----- Monthly Breakdown Table ----- */
+  function renderTable() {
+    if (!currentReport || !currentReport.hasAnyOrders) {
+      const row = createElement('tr', 'orders-table__state');
+      const cell = createElement(
+        'td',
+        '',
+        `No orders recorded for ${yearFilter.value} yet. Complete or add orders in Order.html to populate this report.`
+      );
+      cell.colSpan = 7;
+      row.append(cell);
+      tableBody.replaceChildren(row);
+      return;
+    }
+
+    const activeMonths = currentReport.monthly.filter((m) => m.totalOrders > 0);
+    const rows = activeMonths.map((entry) => {
+      const tr = document.createElement('tr');
+      tr.append(
+        createElement('td', 'orders-table__id', MONTH_NAMES[entry.month - 1]),
+        createElement('td', '', entry.totalOrders.toLocaleString('en-PH')),
+        createElement('td', '', entry.completedOrders.toLocaleString('en-PH')),
+        createElement('td', '', entry.pendingOrders.toLocaleString('en-PH')),
+        createElement('td', '', entry.cancelledOrders.toLocaleString('en-PH')),
+        createElement('td', '', entry.itemsSold.toLocaleString('en-PH')),
+        createElement('td', 'orders-table__revenue', formatPeso(entry.revenue)),
+      );
+      return tr;
+    });
+
+    tableBody.replaceChildren(...rows);
+  }
+
+  function loadReports() {
+    const orders = readStoredList(ORDERS_STORAGE_KEY);
+    const menuItems = readStoredList(MENU_STORAGE_KEY);
+
+    populateYearOptions(orders);
+    const selectedYear = Number(yearFilter.value);
+
+    currentReport = computeReportFromOrders(orders, menuItems, selectedYear);
+    exportBtn.disabled = !currentReport.hasAnyOrders;
+
+    renderStats();
+    renderLineChart();
+    renderPieChart();
+    renderTable();
+  }
+
+  function exportCsv() {
+    if (!currentReport || !currentReport.hasAnyOrders) return;
+
+    const headers = ['Month', 'Total Orders', 'Completed', 'Pending', 'Cancelled', 'Items Sold', 'Generated Revenue (PHP)'];
+    const lines = [headers.join(',')];
+
+    currentReport.monthly
+      .filter((m) => m.totalOrders > 0)
+      .forEach((entry) => {
+        lines.push([
+          `"${MONTH_NAMES[entry.month - 1]}"`,
+          entry.totalOrders,
+          entry.completedOrders,
+          entry.pendingOrders,
+          entry.cancelledOrders,
+          entry.itemsSold,
+          entry.revenue.toFixed(2),
+        ].join(','));
+      });
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Benenice-Sales-Report-${yearFilter.value}.csv`;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  /* ----- Event Listeners ----- */
+  yearFilter.addEventListener('change', loadReports);
+  refreshBtn.addEventListener('click', loadReports);
+  exportBtn.addEventListener('click', exportCsv);
+
+  // Live auto-refresh if Order.html is updated in another browser tab
+  window.addEventListener('storage', (event) => {
+    if (event.key === ORDERS_STORAGE_KEY || event.key === MENU_STORAGE_KEY) {
+      loadReports();
+    }
+  });
+
+  pieToggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextMode = btn.dataset.pieMode;
+      if (nextMode === pieMode) return;
+      pieMode = nextMode;
+      pieToggleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      renderPieChart();
+    });
+  });
+
+  /* ----- Sidebar Controls ----- */
+  const sidebar = $('adminSidebar');
+  const sidebarToggle = $('sidebarToggle');
+  const appShell = $('appShell');
+  const compactScreen = window.matchMedia('(max-width: 1024px)');
+  const isSidebarOpen = () => document.body.classList.contains('sidebar-open');
+
+  function syncSidebar() {
+    const open = isSidebarOpen();
+    sidebar.inert = !open;
+    appShell.inert = open && compactScreen.matches;
+    sidebarToggle.setAttribute('aria-expanded', String(open));
+    sidebarToggle.setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+  }
+
+  function setSidebar(open) {
+    const focusWasInside = sidebar.contains(document.activeElement);
+    document.body.classList.toggle('sidebar-open', open);
+    syncSidebar();
+    if (open && compactScreen.matches) {
+      sidebar.querySelector('.sidebar__link--active').focus();
+    } else if (!open && (focusWasInside || compactScreen.matches)) {
+      sidebarToggle.focus();
+    }
+  }
+
+  sidebarToggle.addEventListener('click', () => setSidebar(!isSidebarOpen()));
+  $('sidebarBackdrop').addEventListener('click', () => setSidebar(false));
+  compactScreen.addEventListener('change', syncSidebar);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isSidebarOpen()) setSidebar(false);
+  });
+
+  loadReports();
+});
+  </script>
+</body>
+</html>

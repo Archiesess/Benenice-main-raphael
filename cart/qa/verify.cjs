@@ -1,0 +1,110 @@
+/* Optional browser regression: uses the same existing Playwright runtime as menu QA. */
+const assert = require('node:assert/strict');
+const { chromium } = require(process.env.BENENICE_PLAYWRIGHT_MODULE || 'playwright');
+const url = process.env.BENENICE_PREVIEW_URL || 'http://127.0.0.1:8000/';
+(async () => {
+  const browser = await chromium.launch({ headless: true, executablePath: process.env.BENENICE_BROWSER_PATH || chromium.executablePath() });
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const errors = [], mutations = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (request.method() !== 'GET') mutations.push(request.url()); });
+  const openCart = async () => {
+    await page.getByRole('button', { name: 'Explore our menu', exact: true }).click();
+    await page.getByRole('button', { name: 'Add Chicken Poppers to demo cart', exact: true }).click();
+    await page.getByRole('button', { name: 'Add Pork Sisig to demo cart', exact: true }).click();
+    await page.locator('.bn-cart-toggle').click();
+  };
+  try {
+    for (const width of [320, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(url); await page.evaluate(() => document.fonts.ready);
+      await openCart();
+      assert.equal(await page.locator('#benenice-menu').getAttribute('aria-labelledby'), 'bn-cart-title');
+      assert.equal(await page.locator('.bn-cart-total').textContent(), '₱198');
+      assert.equal(await page.locator('.bn-order-count').textContent(), '2 items');
+      assert.equal(await page.locator('#benenice-menu').evaluate(n => n.scrollWidth > n.clientWidth + 1), false, `${width}px cart overflow`);
+      assert.equal(await page.locator('.bn-success-preview').isDisabled(), true);
+      const order = await page.locator('.bn-order-box').boundingBox(), payment = await page.locator('.bn-payment-box').boundingBox();
+      assert(width > 850 ? Math.abs(order.y - payment.y) < 2 : payment.y >= order.y + order.height);
+      await page.getByRole('radio', { name: 'Delivery', exact: true }).check();
+      assert.match(await page.locator('.bn-fulfillment-note').textContent(), /On-campus delivery/);
+      await page.getByRole('radio', { name: 'GCash E-wallet', exact: true }).check();
+      assert.equal(await page.locator('.bn-success-preview').isEnabled(), true);
+      await page.locator('.bn-success-preview').click();
+      const outcome = page.locator('#bn-payment-success');
+      assert.equal(await outcome.evaluate(n => n.matches(':modal')), true);
+      assert.equal(await outcome.evaluate(n => n.scrollWidth > n.clientWidth + 1), false, `${width}px success overflow`);
+      assert.equal(await page.getByRole('button', { name: 'Close payment preview', exact: true }).evaluate(n => n === document.activeElement), true);
+      assert.match(await page.locator('#bn-success-note').textContent(), /No payment was made/);
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator('.bn-success-home').evaluate(n => n === document.activeElement), true);
+      await page.keyboard.press('Tab');
+      // Native dialogs allow focus into browser chrome, then back to the first control.
+      if (!await page.evaluate(() => document.hasFocus())) await page.keyboard.press('Tab');
+      assert.equal(await page.getByRole('button', { name: 'Close payment preview', exact: true }).evaluate(n => n === document.activeElement), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await outcome.isVisible(), false);
+      assert.equal(await page.locator('.bn-success-preview').evaluate(n => n === document.activeElement), true);
+      assert.equal(await page.locator('.bn-cart-total').textContent(), '₱198');
+      console.log(`PASS ${width}px: separate panels, fulfillment/payment, native success preview, focus containment/return, retained subtotal`);
+    }
+    const method = page.getByRole('radio', { name: 'GCash E-wallet', exact: true });
+    await method.focus(); await page.keyboard.press('ArrowDown');
+    assert.equal(await page.locator('[name="bn-payment"][value="card"]').isChecked(), true);
+    await page.getByRole('button', { name: 'Increase Chicken Poppers quantity', exact: true }).click();
+    assert.equal(await page.locator('.bn-cart-total').textContent(), '₱297');
+    assert.match(await page.locator('.bn-payment-help').textContent(), /₱297/);
+    await page.locator('.bn-success-preview').click();
+    await page.locator('.bn-success-home').click();
+    await page.locator('#benenice-menu').waitFor({ state: 'hidden' });
+    assert.equal(await page.locator('#benenice-menu').isVisible(), false);
+    assert.equal(await page.getByRole('button', { name: 'Explore our menu', exact: true }).evaluate(n => n === document.activeElement), true);
+    await page.getByRole('button', { name: 'Explore our menu', exact: true }).click();
+    assert.equal(await page.locator('#bn-menu-content').isVisible(), true, 'Returning from Home opens the menu');
+    await page.locator('.bn-cart-toggle').click();
+    assert.equal(await page.locator('.bn-cart-total').textContent(), '₱297');
+    assert.equal(await page.locator('[name="bn-payment"][value="card"]').isChecked(), true);
+    await page.getByRole('button', { name: 'Remove Chicken Poppers from demo cart', exact: true }).click();
+    await page.getByRole('button', { name: 'Remove Pork Sisig from demo cart', exact: true }).click();
+    assert.equal(await page.locator('.bn-cart-empty').isVisible(), true);
+    assert.equal(await page.locator('.bn-success-preview').isDisabled(), true);
+    assert.equal(await page.locator('.bn-cart-browse').evaluate(n => n === document.activeElement), true);
+    await page.locator('.bn-cart-browse').click();
+    assert.equal(await page.locator('#benenice-menu').getAttribute('aria-labelledby'), 'bn-menu-title');
+    console.log('PASS radio keyboard selection, quantity/summary sync, Back to Home, retained cart, empty-state recovery');
+
+    await page.reload(); await openCart();
+    assert.equal(await page.locator('[name="bn-payment"]:checked').count(), 0);
+    await page.setViewportSize({ width: 720, height: 450 });
+    await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+    assert.equal(await page.locator('#benenice-menu').evaluate(n => n.scrollWidth > n.clientWidth + 1), false, '200% cart overflow');
+    await page.getByRole('radio', { name: 'GCash E-wallet', exact: true }).check();
+    await page.locator('.bn-success-preview').click();
+    assert.equal(await page.locator('#bn-payment-success').evaluate(n => n.scrollWidth > n.clientWidth + 1), false, '200% success overflow');
+    await page.emulateMedia({ forcedColors: 'active' });
+    assert.equal(await page.locator('.bn-success-star-one').isVisible(), false);
+    assert.equal(await page.locator('#bn-payment-success').evaluate(n => getComputedStyle(n).borderStyle), 'solid');
+    await page.getByRole('button', { name: 'Close payment preview', exact: true }).click();
+    assert.equal(await page.locator('.bn-success-preview').isEnabled(), true);
+    assert.deepEqual(mutations, [], 'No transaction requests');
+    assert.deepEqual(errors, [], 'No JavaScript exceptions');
+    console.log('PASS reset on reload, 200% text, forced colors, close control, no transaction requests or JavaScript exceptions');
+
+    const fallback = await browser.newPage();
+    await fallback.addInitScript(() => { delete HTMLDialogElement.prototype.closedBy; });
+    await fallback.goto(url);
+    await fallback.locator('.hero button[data-open-menu]').click();
+    await fallback.locator('[data-item="poppers"] .bn-add').click();
+    await fallback.locator('.bn-cart-toggle').click();
+    await fallback.locator('[name="bn-payment"][value="gcash"]').check();
+    await fallback.locator('.bn-success-preview').click();
+    await fallback.mouse.click(5, 5);
+    assert.equal(await fallback.locator('#bn-payment-success').evaluate(n => n.open), true, 'Success preview does not light-dismiss');
+    assert.equal(await fallback.locator('#benenice-menu').evaluate(n => n.open), true, 'Parent fallback ignores nested-dialog pointer events');
+    await fallback.getByRole('button', { name: 'Close payment preview', exact: true }).click();
+    await fallback.mouse.click(5, 5);
+    assert.equal(await fallback.locator('#benenice-menu').isVisible(), false);
+    await fallback.close();
+    console.log('PASS simulated closedby fallback respects the nested success dialog and retains outer light-dismiss');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });
