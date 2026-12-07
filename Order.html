@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benenice Admin – Orders</title>
+  <!-- Root page links: shared/styles/ owns the theme; homepage/assets/ owns the local fonts.
+       The unchanged logo is shared at shared/assets/images/benenice-wordmark.png (filename case matters).
+       Sidebar page links are root siblings; these asset folders are not backend routes. -->
+  <link rel="preload" href="shared/assets/fonts/blue-winter-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="shared/assets/fonts/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/styles/foundation.css?v=client-brand-1">
+  <link rel="stylesheet" href="shared/styles/admin.css?v=client-brand-1">
+</head>
+<body class="admin-page">
+
+  <!-- Sidebar Drawer -->
+  <aside class="sidebar" id="adminSidebar" aria-label="Admin navigation" inert>
+    <a href="#" class="sidebar__brand" aria-label="Benenice Home">
+      <img src="shared/assets/images/benenice-wordmark.png" alt="Benenice" class="sidebar__logo" />
+    </a>
+
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+        <li>
+          <a href="MenuManagement.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            <span>Menu Management</span>
+          </a>
+        </li>
+        <li>
+          <a href="Order.html" class="sidebar__link sidebar__link--active" aria-current="page">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8.5 12a3.5 3.5 0 0 0 7 0"/></svg>
+            <span>Orders</span>
+          </a>
+        </li>
+        <li>
+          <a href="Report.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V4M18 20V10"/></svg>
+            <span>Reports</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </li>
+        <li>
+          <a href="PickupSchedule.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Pick-up Schedule</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <a href="#" class="sidebar__logout" id="sidebarLogoutLink" role="button" aria-label="Log out" title="Log out">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    </a>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="appShell">
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="navbar__left">
+      <button type="button" class="navbar__icon-btn" id="sidebarToggle" aria-label="Open sidebar" aria-controls="adminSidebar" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#" class="navbar__brand" aria-label="Benenice Home">
+        <img src="shared/assets/images/benenice-wordmark.png" alt="Benenice" class="navbar__logo" />
+      </a>
+    </div>
+
+    <div class="navbar__right">
+      <button type="button" class="navbar__icon-btn" aria-label="Notifications" title="Notifications (Placeholder)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+
+      <div class="admin-account" id="adminAccount">
+        <div class="navbar__profile" id="adminProfileTrigger" role="button" tabindex="0" aria-haspopup="menu" aria-expanded="false" aria-controls="adminProfileMenu" title="Admin Menu">
+          <div class="navbar__avatar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <span class="navbar__username" id="adminUsername">Admin</span>
+          <svg class="navbar__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <div class="admin-menu" id="adminProfileMenu" role="menu" hidden>
+          <button type="button" class="admin-menu__logout" id="adminLogoutBtn" role="menuitem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+            </svg>
+            <span>Log out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="orders-page">
+
+    <!-- Header -->
+    <section class="orders-header">
+      <div class="orders-header__text">
+        <h1 class="orders-header__title">Orders</h1>
+        <p class="orders-header__subtitle">View and manage all customer orders.</p>
+      </div>
+      <button type="button" id="refreshBtn" class="btn btn--primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        <span>Refresh</span>
+      </button>
+    </section>
+
+    <!-- Stat Cards -->
+    <section class="stats-grid" aria-label="Order Statistics">
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="total">–</span>
+          <span class="stat-card__label">Total Orders</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="pending">–</span>
+          <span class="stat-card__label">Pending</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="completed">–</span>
+          <span class="stat-card__label">Completed</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--red">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="cancelled">–</span>
+          <span class="stat-card__label">Cancelled</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="filters-bar" aria-label="Filter Orders">
+      <div class="search-box">
+        <svg class="search-box__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="orderSearch"
+          class="form-input form-input--search"
+          placeholder="Search by Order ID, Customer..."
+          aria-label="Search by Order ID or Customer"
+        />
+      </div>
+
+      <div class="filters-bar__dropdowns">
+        <select id="statusFilter" class="form-select" aria-label="Filter by Status">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+
+        <select id="paymentFilter" class="form-select" aria-label="Filter by Payment Method">
+          <option value="all">Payment Methods</option>
+          <option value="gcash">GCash</option>
+          <option value="cod">Pick Up</option>
+          <option value="card">Card</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Orders Table -->
+    <section class="table-card">
+      <div class="table-responsive" tabindex="0" role="region" aria-label="Orders table">
+        <table class="orders-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total Price</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Order Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody" aria-live="polite"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <!-- Order Details Modal -->
+  <dialog class="modal" id="orderModal" aria-labelledby="orderModalTitle" tabindex="-1">
+    <div class="modal__panel">
+      <header class="modal__header">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        <h2 class="modal__title" id="orderModalTitle">Order Details</h2>
+        <button type="button" class="modal__close" id="modalClose" aria-label="Close order details">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <dl class="order-meta">
+          <div class="order-meta__row"><dt>Order ID:</dt><dd id="modalOrderId"></dd></div>
+          <div class="order-meta__row"><dt>Date:</dt><dd id="modalDate"></dd></div>
+          <div class="order-meta__row"><dt>Status:</dt><dd><span class="status-badge" id="modalStatus" role="status"></span></dd></div>
+        </dl>
+
+        <section class="modal__section">
+          <h3 class="modal__heading">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Customer Information
+          </h3>
+          <p class="customer__line" id="modalCustomer"></p>
+          <p class="customer__phone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.79a2 2 0 0 1-.45 2.11L8.09 9.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.58 2.79.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span id="modalPhone"></span>
+          </p>
+        </section>
+
+        <section class="modal__section">
+          <h3 class="modal__heading modal__heading--indented">Ordered Items</h3>
+          <ul class="order-items" id="modalItems"></ul>
+        </section>
+
+        <div class="order-total">
+          <span>Total</span>
+          <span id="modalTotal"></span>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--primary btn--block" id="completeBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span>Mark as Completed</span>
+          </button>
+          <button type="button" class="btn btn--outline btn--block" id="cancelBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <span>Cancel Order</span>
+          </button>
+          <p class="modal__message" id="modalMessage" role="alert"></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+// Backend handoff: this root page keeps its existing inline controller and DOM IDs.
+// Relative page links use root sibling filenames; browser storage keys are shared by origin.
+// Customer menu/cart demo state is separate from these admin localStorage records.
+'use strict';
+
+/* ==========================================================================
+1. CONSTANTS
+   ========================================================================== */
+const STATUS_LABELS = { pending: 'Pending', completed: 'Completed', cancelled: 'Cancelled' };
+const PAYMENT_LABELS = { gcash: 'GCash', cod: 'Pick Up', card: 'Card' };
+const ORDERS_STORAGE_KEY = 'benenice_orders';
+const MENU_STORAGE_KEY = 'benenice_menu';
+
+/* ==========================================================================
+2. DATA SERVICE LAYER
+   The only section to edit when connecting a backend. No DOM code here.
+
+   Every function is async, resolves with clean data, and throws on failure.
+   The '/api/orders' URLs are placeholders: match them to your real routes.
+
+   To go live, in each function: delete the PLACEHOLDER line and uncomment
+   the TODO code.
+
+   Order shape:
+   {
+     id, status, paymentMethod, orderedAt,
+     customer: { name, phone },
+     items: [{ name, unitPrice, quantity }]
+   }
+   status: 'pending' | 'completed' | 'cancelled'
+   paymentMethod: 'gcash' | 'cod' | 'card'
+   orderedAt: ISO 8601 with offset, e.g. YYYY-MM-DDTHH:mm:ss+08:00
+   ========================================================================== */
+
+/* ----- Shared helpers ----- */
+
+// PHP/MySQL often returns numbers as strings ("85.00", "2"),
+// so every order from a server passes through here.
+function normalizeOrder(raw) {
+  return {
+    id: String(raw.id),
+    status: String(raw.status),
+    paymentMethod: String(raw.paymentMethod),
+    orderedAt: raw.orderedAt,
+    customer: {
+      name: String(raw.customer.name),
+      phone: String(raw.customer.phone ?? ''),
+    },
+    items: raw.items.map((item) => ({
+      name: String(item.name),
+      ...(item.category ? { category: String(item.category) } : {}),
+      unitPrice: Number(item.unitPrice),
+      quantity: Number(item.quantity),
+    })),
+  };
+}
+
+// For real requests. Throws on network errors and non-2xx responses.
+async function apiRequest(url, options = {}) {
+  const response = await fetch(url, {
+    credentials: 'same-origin',
+    ...options,
+    headers: { Accept: 'application/json', ...options.headers },
+  });
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response.status === 204 ? null : response.json();
+}
+
+/* ----- LocalStorage persistence (shared with MenuManagement.html and Report.html) ----- */
+
+function readStoredList(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error(`Failed to read ${key} from localStorage:`, error);
+    return [];
+  }
+}
+
+function writeStoredOrders(list) {
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(list));
+}
+
+/* ----- Order services ----- */
+
+// Backend integration belongs in fetchOrders/updateOrderStatus, leaving the renderers intact.
+// Commented /api/orders URLs are examples only; current reads/writes use localStorage.
+// Keep the normalized order fields below aligned with the agreed server response contract.
+async function fetchOrders() {
+  // To connect a backend later, replace with:
+  // const rows = await apiRequest('/api/orders');
+  // return rows.map(normalizeOrder);
+  return readStoredList(ORDERS_STORAGE_KEY)
+    .map(normalizeOrder)
+    .sort((a, b) => new Date(b.orderedAt).getTime() - new Date(a.orderedAt).getTime());
+}
+
+// Resolves with the saved order.
+async function updateOrderStatus(orderId, status) {
+  // To connect a backend later, replace with:
+  // const row = await apiRequest(`/api/orders/${encodeURIComponent(orderId)}/status`, {
+  //   method: 'PATCH',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ status }),
+  // });
+  // return normalizeOrder(row);
+  const existing = readStoredList(ORDERS_STORAGE_KEY).map(normalizeOrder);
+  const target = existing.find((order) => order.id === orderId);
+  if (!target) throw new Error('Order not found');
+
+  const updated = normalizeOrder({ ...target, status });
+  writeStoredOrders(existing.map((order) => (order.id === orderId ? updated : order)));
+  return updated;
+}
+
+/* ==========================================================================
+3. FORMATTING & UTILITIES
+   ========================================================================== */
+const pesoFormat = new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Asia/Manila',
+});
+const timeFormat = new Intl.DateTimeFormat('en-US', {
+  hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Manila',
+});
+
+const formatPeso = (amount) => `₱${pesoFormat.format(amount)}`;
+const getSubtotal = (item) => (Math.round(item.unitPrice * 100) * item.quantity) / 100;
+const getTotal = (order) =>
+  order.items.reduce((sum, item) => sum + Math.round(getSubtotal(item) * 100), 0) / 100;
+const getItemCount = (order) => order.items.reduce((sum, item) => sum + item.quantity, 0);
+
+function createElement(tag, className = '', text = '') {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function setBadge(badge, status) {
+  badge.className = `status-badge status-badge--${status}`;
+  badge.textContent = STATUS_LABELS[status] ?? status;
+}
+
+/* ==========================================================================
+4. UI / DOM INITIALIZATION
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+
+  const searchInput = $('orderSearch');
+  const statusFilter = $('statusFilter');
+  const paymentFilter = $('paymentFilter');
+  const refreshBtn = $('refreshBtn');
+  const tableBody = $('ordersTableBody');
+
+  const modal = $('orderModal');
+  const modalClose = $('modalClose');
+  const completeBtn = $('completeBtn');
+  const cancelBtn = $('cancelBtn');
+  const modalMessage = $('modalMessage');
+
+  const statusActions = {
+    completed: { button: completeBtn, idleText: 'Mark as Completed', busyText: 'Completing…' },
+    cancelled: { button: cancelBtn, idleText: 'Cancel Order', busyText: 'Cancelling…' },
+  };
+
+  /* ----- UI state ----- */
+  let orders = [];
+  let loadState = 'loading';   // 'loading' | 'ready' | 'error'
+  let isLoading = false;
+  let activeOrderId = null;
+  let savingStatus = null;     // status being saved, or null
+  let isSaving = false;
+
+  const findOrder = (id) => orders.find((order) => order.id === id);
+
+  /* ----- Stats ----- */
+  function renderStats() {
+    const counts = { total: orders.length, pending: 0, completed: 0, cancelled: 0 };
+    orders.forEach((order) => {
+      if (Object.hasOwn(STATUS_LABELS, order.status)) counts[order.status] += 1;
+    });
+    document.querySelectorAll('[data-stat]').forEach((element) => {
+      element.textContent = loadState === 'ready' ? counts[element.dataset.stat] : '–';
+    });
+  }
+
+  /* ----- Table rendering & filtering ----- */
+  function getFilteredOrders() {
+    const query = searchInput.value.toLowerCase().trim();
+    return orders.filter((order) => {
+      const matchesSearch =
+        order.id.toLowerCase().includes(query) ||
+        order.customer.name.toLowerCase().includes(query);
+      const matchesStatus = statusFilter.value === 'all' || order.status === statusFilter.value;
+      const matchesPayment =
+        paymentFilter.value === 'all' || order.paymentMethod === paymentFilter.value;
+      return matchesSearch && matchesStatus && matchesPayment;
+    });
+  }
+
+  function showTableMessage(message, isError = false) {
+    const row = createElement('tr', `orders-table__state${isError ? ' orders-table__state--error' : ''}`);
+    const cell = createElement('td', '', message);
+    cell.colSpan = 8;
+    row.append(cell);
+    tableBody.replaceChildren(row);
+  }
+
+  function createRow(order) {
+    const row = document.createElement('tr');
+
+    const statusCell = document.createElement('td');
+    const badge = document.createElement('span');
+    setBadge(badge, order.status);
+    statusCell.append(badge);
+
+    const date = new Date(order.orderedAt);
+    const dateCell = createElement('td', 'orders-table__date');
+    dateCell.append(dateFormat.format(date), document.createElement('br'), timeFormat.format(date));
+
+    const actionCell = document.createElement('td');
+    const viewBtn = createElement('button', 'btn btn--primary btn--sm', 'View');
+    viewBtn.type = 'button';
+    viewBtn.dataset.order = order.id;
+    viewBtn.setAttribute('aria-label', `View order ${order.id}`);
+    actionCell.append(viewBtn);
+
+    row.append(
+      createElement('td', 'orders-table__id', order.id),
+      createElement('td', 'orders-table__customer', order.customer.name),
+      createElement('td', '', String(getItemCount(order))),
+      createElement('td', 'orders-table__price', formatPeso(getTotal(order))),
+      createElement('td', 'orders-table__payment', PAYMENT_LABELS[order.paymentMethod] ?? order.paymentMethod),
+      statusCell,
+      dateCell,
+      actionCell,
+    );
+    return row;
+  }
+
+  // Safe to call at any time: filtering never hides the loading or error message.
+  function renderTable() {
+    if (loadState === 'loading') return showTableMessage('Loading orders…');
+    if (loadState === 'error') {
+      return showTableMessage('Could not load orders. Click Refresh to try again.', true);
+    }
+    const visible = getFilteredOrders();
+    if (!visible.length) {
+      return showTableMessage(orders.length ? 'No orders match your search or filters.' : 'No orders yet.');
+    }
+    tableBody.replaceChildren(...visible.map(createRow));
+  }
+
+  function render() {
+    renderStats();
+    renderTable();
+  }
+
+  async function loadOrders() {
+    if (isLoading) return;
+    isLoading = true;
+
+    // Disabling a focused button drops focus, so remember where it was.
+    const refreshHadFocus = document.activeElement === refreshBtn;
+    refreshBtn.disabled = true;
+    refreshBtn.setAttribute('aria-busy', 'true');
+    loadState = 'loading';
+
+    try {
+      render();
+      orders = await fetchOrders();
+      loadState = 'ready';
+      render();
+    } catch (error) {
+      console.error('Failed to load orders:', error);
+      orders = [];
+      loadState = 'error';
+      render();
+    } finally {
+      isLoading = false;
+      refreshBtn.disabled = false;
+      refreshBtn.removeAttribute('aria-busy');
+      // Restore focus only if the user has not moved it somewhere else.
+      if (refreshHadFocus && document.activeElement === document.body) refreshBtn.focus();
+    }
+  }
+
+  /* ----- Modal ----- */
+  function findMenuImage(itemName) {
+    const key = String(itemName || '').trim().toLowerCase();
+    const match = readStoredList(MENU_STORAGE_KEY).find(
+      (menuItem) => String(menuItem.name || '').trim().toLowerCase() === key && menuItem.image_url
+    );
+    return match ? match.image_url : null;
+  }
+
+  function createOrderItem(item) {
+    const listItem = createElement('li', 'order-item');
+    const image = createElement('div', 'order-item__image');
+    image.setAttribute('aria-hidden', 'true');
+    const imageUrl = findMenuImage(item.name);
+    if (imageUrl) {
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = '';
+      image.append(img);
+    }
+
+    const info = document.createElement('div');
+    const pricing = document.createElement('p');
+    pricing.append(
+      createElement('span', 'order-item__price', formatPeso(item.unitPrice)),
+      ` x ${item.quantity}`,
+    );
+    info.append(createElement('p', 'order-item__name', item.name), pricing);
+
+    listItem.append(image, info, createElement('span', 'order-item__subtotal', formatPeso(getSubtotal(item))));
+    return listItem;
+  }
+
+  function updateModalActions(order) {
+    const locked = isSaving || order.status !== 'pending';
+    modalClose.disabled = isSaving;
+    modal.querySelector('.modal__body').setAttribute('aria-busy', String(isSaving));
+
+    Object.entries(statusActions).forEach(([status, { button, idleText, busyText }]) => {
+      const busy = savingStatus === status;
+      button.disabled = locked;
+      button.setAttribute('aria-busy', String(busy));
+      button.querySelector('span').textContent = busy ? busyText : idleText;
+    });
+  }
+
+  // status: the status being saved, or null when finished
+  function setSaving(status) {
+    savingStatus = status;
+    isSaving = status !== null;
+    const order = findOrder(activeOrderId);
+    if (order) updateModalActions(order);
+  }
+
+  function renderModal(order) {
+    const date = new Date(order.orderedAt);
+    $('modalOrderId').textContent = order.id;
+    $('modalDate').textContent = `${dateFormat.format(date)} (${timeFormat.format(date)})`;
+    setBadge($('modalStatus'), order.status);
+    $('modalCustomer').textContent = order.customer.name;
+    $('modalPhone').textContent = order.customer.phone;
+    $('modalItems').replaceChildren(...order.items.map(createOrderItem));
+    $('modalTotal').textContent = formatPeso(getTotal(order));
+    updateModalActions(order);
+  }
+
+  function openModal(orderId) {
+    const order = findOrder(orderId);
+    if (!order) return;
+    activeOrderId = orderId;
+    modalMessage.textContent = '';
+    renderModal(order);
+    modal.showModal();
+    modal.querySelector('.modal__body').scrollTop = 0;
+  }
+
+  function closeModal() {
+    if (!isSaving) modal.close();
+  }
+
+  async function changeStatus(status) {
+    const orderId = activeOrderId;
+    if (isSaving || findOrder(orderId)?.status !== 'pending') return;
+
+    modalMessage.textContent = '';
+    setSaving(status);
+    modal.focus(); // every button is now disabled, so keep focus in the dialog
+
+    let failed = false;
+    try {
+      const saved = await updateOrderStatus(orderId, status);
+      orders = orders.map((order) => (order.id === orderId ? saved : order));
+      render();
+    } catch (error) {
+      console.error('Failed to update order:', error);
+      failed = true;
+    } finally {
+      setSaving(null);
+      const current = findOrder(orderId);
+      if (current) renderModal(current);
+      if (failed) modalMessage.textContent = 'Could not update this order. Please try again.';
+      // On failure, return to the button for a retry. On success it stays disabled.
+      (failed ? statusActions[status].button : modalClose).focus();
+    }
+  }
+
+  /* ----- Event listeners ----- */
+  completeBtn.addEventListener('click', () => changeStatus('completed'));
+  cancelBtn.addEventListener('click', () => changeStatus('cancelled'));
+
+  // Close with ×, backdrop click, or Escape. All are blocked while saving.
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  modal.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isSaving) event.preventDefault();
+  });
+  modal.addEventListener('cancel', (event) => {
+    if (isSaving) event.preventDefault();
+  });
+  modal.addEventListener('close', () => {
+    // Some browsers force-close on a repeated Escape; keep an active save visible.
+    if (isSaving) {
+      modal.showModal();
+      modal.focus();
+      return;
+    }
+    const buttons = [...tableBody.querySelectorAll('[data-order]')];
+    (buttons.find((btn) => btn.dataset.order === activeOrderId) ?? searchInput).focus();
+  });
+
+  tableBody.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-order]');
+    if (button) openModal(button.dataset.order);
+  });
+
+  searchInput.addEventListener('input', renderTable);
+  statusFilter.addEventListener('change', renderTable);
+  paymentFilter.addEventListener('change', renderTable);
+  refreshBtn.addEventListener('click', loadOrders);
+
+  // Sidebar Controls
+  const sidebar = $('adminSidebar');
+  const sidebarToggle = $('sidebarToggle');
+  const appShell = $('appShell');
+  const compactScreen = window.matchMedia('(max-width: 1024px)');
+  const isSidebarOpen = () => document.body.classList.contains('sidebar-open');
+
+  function syncSidebar() {
+    const open = isSidebarOpen();
+    sidebar.inert = !open;
+    appShell.inert = open && compactScreen.matches;
+    sidebarToggle.setAttribute('aria-expanded', String(open));
+    sidebarToggle.setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+  }
+
+  function setSidebar(open) {
+    const focusWasInside = sidebar.contains(document.activeElement);
+    document.body.classList.toggle('sidebar-open', open);
+    syncSidebar();
+    if (open && compactScreen.matches) {
+      sidebar.querySelector('.sidebar__link--active').focus();
+    } else if (!open && (focusWasInside || compactScreen.matches)) {
+      sidebarToggle.focus();
+    }
+  }
+
+  sidebarToggle.addEventListener('click', () => setSidebar(!isSidebarOpen()));
+  $('sidebarBackdrop').addEventListener('click', () => setSidebar(false));
+  compactScreen.addEventListener('change', syncSidebar);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isSidebarOpen() && !modal.open) setSidebar(false);
+  });
+
+  // Admin Profile Dropdown & Session Logout
+  const adminProfileTrigger = $('adminProfileTrigger');
+  const adminProfileMenu = $('adminProfileMenu');
+  const adminLogoutBtn = $('adminLogoutBtn');
+  const sidebarLogoutLink = $('sidebarLogoutLink');
+  const adminUsername = $('adminUsername');
+
+  function setProfileMenuOpen(open) {
+    if (!adminProfileTrigger || !adminProfileMenu) return;
+    adminProfileMenu.hidden = !open;
+    adminProfileTrigger.setAttribute('aria-expanded', String(open));
+  }
+
+  adminProfileTrigger?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isExpanded = adminProfileTrigger.getAttribute('aria-expanded') === 'true';
+    setProfileMenuOpen(!isExpanded);
+  });
+
+  adminProfileTrigger?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      const isExpanded = adminProfileTrigger.getAttribute('aria-expanded') === 'true';
+      setProfileMenuOpen(!isExpanded);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (adminProfileMenu && !adminProfileMenu.hidden && !event.target.closest('#adminAccount')) {
+      setProfileMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && adminProfileMenu && !adminProfileMenu.hidden) {
+      setProfileMenuOpen(false);
+      adminProfileTrigger?.focus();
+    }
+  });
+
+  let loggingOut = false;
+  async function performAdminLogout(event) {
+    if (event) event.preventDefault();
+    if (loggingOut) return;
+    loggingOut = true;
+    if (adminLogoutBtn) adminLogoutBtn.disabled = true;
+
+    try {
+      const body = new URLSearchParams({ action: 'logout' });
+      const res = await fetch('login.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+        credentials: 'include',
+      });
+      await res.json().catch(() => null);
+    } catch (_) {
+      // Redirect even if network call fails
+    } finally {
+      window.location.assign('login.html');
+    }
+  }
+
+  adminLogoutBtn?.addEventListener('click', performAdminLogout);
+  sidebarLogoutLink?.addEventListener('click', performAdminLogout);
+
+  (async () => {
+    try {
+      const res = await fetch('login.php', { method: 'GET', credentials: 'include', cache: 'no-store' });
+      const data = await res.json().catch(() => null);
+      if (data && data.ok && data.logged_in && data.user?.full_name && adminUsername) {
+        adminUsername.textContent = data.user.full_name;
+      }
+    } catch (_) {}
+  })();
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === ORDERS_STORAGE_KEY) loadOrders();
+  });
+
+  loadOrders();
+});
+  </script>
+</body>
+</html>

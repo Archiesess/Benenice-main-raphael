@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Edit your Benenice profile details and delivery preferences.">
+  <meta name="theme-color" content="#B494F9">
+  <title>My profile | Benenice</title>
+  <link rel="icon" href="homepage/assets/images/sparkle.webp" type="image/webp">
+  <link rel="preload" href="shared/assets/fonts/blue-winter-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="shared/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/styles/foundation.css?v=client-brand-1">
+  <link rel="stylesheet" href="profile/profile.css?v=focus-ring-3">
+  <script src="profile/profile_script.js?v=profile-2" defer></script>
+</head>
+<body class="profile-page">
+  <a class="profile-skip" href="#profile-main">Skip to profile</a>
+  <header class="profile-header">
+    <div class="profile-header-inner">
+      <a class="profile-brand" href="index.html" aria-label="Benenice home"><img src="homepage/assets/images/wordmark.webp" width="700" height="231" alt="Benenice"></a>
+      <nav aria-label="Primary">
+        <a class="profile-home-link" href="index.html">Home</a>
+        <a class="profile-current" href="profile.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>My profile</a>
+        <button id="profile-logout" class="profile-logout-link" type="button">Log out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="profile-main" class="profile-main">
+    <div class="profile-heading">
+      <div><h1 id="profile-title">My profile</h1><p>A little update, all you.</p></div>
+    </div>
+
+    <div class="profile-layout">
+      <aside class="profile-summary" aria-label="Profile overview">
+        <div class="profile-avatar" aria-hidden="true" id="profile-initials">BN</div>
+        <h2 id="profile-display-name">Customer</h2>
+        <p id="profile-display-email" class="profile-summary-email"></p>
+        <nav class="profile-section-links" aria-label="Profile sections">
+          <a href="#personal-section"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>Your details<svg class="profile-link-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+          <a href="#delivery-section"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Delivery preferences<svg class="profile-link-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+          <a href="#password-section"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Password<svg class="profile-link-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a>
+        </nav>
+        <div class="profile-mascot">
+          <img class="profile-mascot-pair" src="homepage/assets/images/mascots.webp?v=full-body-1" width="800" height="904" alt="" loading="lazy">
+          <img class="profile-mascot-star" src="homepage/assets/images/sparkle.webp" width="160" height="160" alt="" loading="lazy">
+          <p>Your own little<br>Benenice corner.</p>
+        </div>
+      </aside>
+
+      <form id="profile-form" class="profile-editor" method="post" action="profile.html" aria-labelledby="profile-title" novalidate>
+        <div class="profile-editor-meta"><p id="profile-edit-state" role="status" data-state="clean">No unsaved changes</p><span>* Required</span></div>
+        <fieldset id="profile-fields" class="profile-fields" disabled>
+          <legend class="profile-sr-only">Profile information</legend>
+          <fieldset id="personal-section" class="profile-section">
+            <legend>Your details</legend>
+            <p class="profile-section-description">The basics that make this profile yours.</p>
+            <div class="profile-field ui-field">
+              <label for="profile-full-name">Full name <span aria-hidden="true">*</span></label>
+              <div class="ui-control"><input id="profile-full-name" name="full_name" autocomplete="name" required aria-describedby="profile-full-name-error"></div>
+              <p id="profile-full-name-error" class="ui-field-error"></p>
+            </div>
+            <div class="profile-field ui-field">
+              <label for="profile-email">Email <span aria-hidden="true">*</span></label>
+              <div class="ui-control"><input id="profile-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="profile-email-help profile-email-error"></div>
+              <p id="profile-email-help" class="profile-help">Email address linked to your Benenice account.</p>
+              <p id="profile-email-error" class="ui-field-error"></p>
+            </div>
+            <div class="profile-field-pair">
+              <div class="profile-field ui-field">
+                <label for="profile-contact">Contact number <span aria-hidden="true">*</span></label>
+                <div class="ui-control"><input id="profile-contact" name="contact_number" type="tel" autocomplete="tel" minlength="7" required aria-describedby="profile-contact-error"></div>
+                <p id="profile-contact-error" class="ui-field-error"></p>
+              </div>
+              <div class="profile-field ui-field">
+                <label for="profile-birthday">Birthday <span aria-hidden="true">*</span></label>
+                <div class="ui-control"><input id="profile-birthday" name="birthday" type="date" autocomplete="bday" required aria-describedby="profile-birthday-error"></div>
+                <p id="profile-birthday-error" class="ui-field-error"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset id="delivery-section" class="profile-section">
+            <legend>Delivery preferences</legend>
+            <p class="profile-section-description">Keep your usual details close for your next bite.</p>
+            <div class="profile-field ui-field">
+              <label for="profile-address">Address <span aria-hidden="true">*</span></label>
+              <div class="ui-control"><textarea id="profile-address" name="address" rows="2" autocomplete="street-address" required aria-describedby="profile-address-error"></textarea></div>
+              <p id="profile-address-error" class="ui-field-error"></p>
+            </div>
+            <fieldset class="profile-preference">
+              <legend>Order preference <span class="profile-optional">(optional)</span></legend>
+              <div class="profile-preference-options">
+                <label><input type="radio" name="order_preference" value="Delivery"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h11v12H3zM14 9h4l3 4v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Delivery</span></label>
+                <label><input type="radio" name="order_preference" value="Pickup" checked><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Pickup</span></label>
+              </div>
+            </fieldset>
+            <div class="profile-field ui-field">
+              <label for="profile-notes">Delivery / food notes <span class="profile-optional">(optional)</span></label>
+              <div class="ui-control"><textarea id="profile-notes" name="notes" rows="2" placeholder="Landmark, gate, or food notes"></textarea></div>
+            </div>
+          </fieldset>
+
+          <fieldset id="password-section" class="profile-section profile-password-section">
+            <legend>Password</legend>
+            <p class="profile-section-description">Leave this blank if you want to keep your current password.</p>
+            <details class="profile-password" id="profile-password-details">
+              <summary>Change password <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="profile-password-body">
+                <div class="profile-field ui-field">
+                  <label for="profile-password">New password <span class="profile-optional">(optional)</span></label>
+                  <div class="ui-control"><input id="profile-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" aria-describedby="profile-password-help profile-password-error"><button id="profile-password-toggle" class="profile-password-toggle" type="button" aria-controls="profile-password" aria-pressed="false" aria-label="Show password">Show</button></div>
+                  <p id="profile-password-help" class="profile-help">Password updates are saved securely when you click Save changes.</p>
+                  <p id="profile-password-error" class="ui-field-error"></p>
+                </div>
+              </div>
+            </details>
+          </fieldset>
+        </fieldset>
+        <p id="profile-feedback" class="profile-feedback" role="status" tabindex="-1" hidden></p>
+        <div class="profile-actions">
+          <p>Changes are saved to your Benenice account.</p>
+          <div><button id="profile-discard" class="ui-button ui-button--secondary" type="button" disabled>Discard changes</button><button id="profile-save" class="ui-button ui-button--primary" type="submit" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg><span>Save changes</span></button></div>
+        </div>
+      </form>
+    </div>
+    <noscript><p class="profile-noscript">Enable JavaScript to view and edit your profile.</p></noscript>
+  </main>
+  <footer class="profile-footer">A nice bite starts with Benenice. <a href="index.html">Back to home</a></footer>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Benenice's client-approved brand identity, shared by customer and admin surfaces.
+   Page composition belongs in page stylesheets, loaded after this foundation. */
+@layer bn-tokens, bn-base, bn-components;
+
+/* Local client fonts; source/license fingerprints: ../assets/fonts/manifest.json.
+   EDIT brand values in shared/brand-tokens.json and keep these tokens aligned. */
+@font-face {
+  font-family: "Blue Winter";
+  src: url("../assets/fonts/blue-winter-regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-700-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../assets/fonts/poppins-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@layer bn-tokens {
+  :root {
+    color-scheme: light;
+    --purple: #B494F9; /* Client lavender; legacy name retained for consumers. */
+    --deep-purple: #45265F;
+    --lavender: #B494F9;
+    --pale-lavender: #F2ECFF;
+    --cream: #F8EDAD; /* Client yellow. */
+    --pink: #ED639D;
+    --paper: #FFFAF1;
+    --ink: #2D2621;
+    --muted: #62564F;
+    --line: #DDD1C8;
+    --danger: #a52c4a;
+    --danger-surface: #fff0f2;
+    --positive: #2d6244;
+    --positive-surface: #edf6ee;
+    --pending: #735322;
+    --pending-surface: #fff1c4;
+    --surface: #ffffff;
+    --display: "Blue Winter", "Poppins", system-ui, sans-serif;
+    --handwriting: var(--body); /* Compatibility alias: former handwritten copy is Poppins. */
+    --body: "Poppins", system-ui, sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --gradient-space: ;
+    --purple-wash: linear-gradient(135deg var(--gradient-space), #F2ECFF30, transparent 65%);
+    --paper-wash: radial-gradient(ellipse at 8% 4% var(--gradient-space), #F8EDAD4A, transparent 58%), radial-gradient(ellipse at 95% 94% var(--gradient-space), #B494F91F, transparent 60%);
+    --cream-wash: linear-gradient(155deg var(--gradient-space), var(--paper), var(--cream));
+    --sticker-edge: 0 3px 1px var(--ink);
+    --radius-control: 16px;
+    --radius-pill: 999px;
+    --control-height: 3.5rem;
+    --control-border: #75675F;
+    font-family: var(--body);
+    font-synthesis: none;
+    font-size-adjust: from-font;
+    color: var(--ink);
+    background: var(--paper);
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 1.5rem;
+    scrollbar-color: var(--deep-purple) var(--paper);
+  }
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root { --gradient-space: in oklab; }
+  }
+}
+
+@layer bn-base {
+  :where(html, body, main, section, header, footer, nav, aside, article, div, span, p, figure, ul, ol, li, form, fieldset, legend, label, button, input, select, textarea, a, img, svg, h1, h2, h3, dialog) { box-sizing: border-box; }
+  body { margin: 0; font-size: 1rem; line-height: 1.6; }
+  img { display: block; max-inline-size: 100%; block-size: auto; }
+  :where(button, input, select, textarea) { font: inherit; }
+  :where(button, a) { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  a { color: inherit; text-underline-offset: .25em; }
+  svg { inline-size: 24px; block-size: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  :where(h1, h2, h3, p, figure) { margin: 0; }
+  :where(h1, h2, h3) { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem); line-height: 1.5; letter-spacing: -.025em; }
+  h2 > span { display: block; }
+  h3 { font-family: var(--body); font-size: clamp(1.5rem, 1rem + 1.4vw, 2.2rem); font-weight: 600; line-height: 1.4; }
+  .handwritten { font-family: var(--handwriting); font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
+  ::selection { color: var(--deep-purple); background: var(--cream); }
+  :focus-visible { outline: 3px solid var(--deep-purple); outline-offset: 6px; }
+  [hidden] { display: none !important; }
+}
+
+@layer bn-components {
+  :where(.button, .ui-button, .admin-page .btn) { position: relative; display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-block-size: 50px; padding: .85rem 1.5rem; border-radius: var(--radius-pill); border: 2px solid var(--ink); font: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; line-height: 1.5; transition: background .2s ease, color .2s ease, transform .25s var(--ease), box-shadow .2s ease; }
+  :where(.button-primary, .ui-button--primary, .admin-page .btn--primary) { background: var(--cream-wash) var(--cream); color: var(--ink); box-shadow: var(--sticker-edge); }
+  :where(.button-primary, .ui-button--primary, .admin-page .btn--primary):hover:not(:disabled):not([aria-disabled="true"]) { background: var(--paper); transform: translateY(-1px); }
+  :where(.button-primary, .ui-button--primary, .ui-button--secondary, .admin-page .btn):active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(2px); box-shadow: 0 1px 1px var(--ink); }
+  .ui-button--secondary, :where(.admin-page .btn--outline) { background: var(--paper); color: var(--deep-purple); box-shadow: var(--sticker-edge); }
+  .ui-button--secondary:hover:not(:disabled):not([aria-disabled="true"]), :where(.admin-page .btn--outline):hover:not(:disabled) { background: var(--cream-wash) var(--cream); }
+  .ui-button--small, :where(.admin-page .btn--sm) { min-block-size: 48px; padding: .55rem 1rem; font-size: .875rem; }
+  :where(.ui-button, .admin-page .btn):is(:disabled, [aria-disabled="true"]) { opacity: .6; cursor: not-allowed; box-shadow: none; }
+  .ui-field > label { display: block; margin-block-end: .5rem; color: var(--ink); font-size: .9375rem; font-weight: 700; }
+  .ui-control { display: flex; align-items: center; gap: .5rem; min-inline-size: 0; min-block-size: var(--control-height); padding: .25rem .4rem .25rem .85rem; border: 1px solid var(--control-border); border-radius: var(--radius-control); background: var(--paper); color: var(--deep-purple); }
+  .ui-control:focus-within { outline: 3px solid var(--deep-purple); outline-offset: 4px; border-color: var(--deep-purple); }
+  .ui-control > :where(input, select, textarea) { flex: 1 1 auto; inline-size: 100%; min-inline-size: 0; min-block-size: 48px; padding: .5rem .25rem; border: 0; border-radius: 4px; outline: none; background: transparent; color: var(--ink); font: inherit; font-size: max(1rem, 1em); line-height: 1.5; caret-color: var(--deep-purple); }
+  .ui-control > :where(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
+  .ui-control > select { padding-inline-end: .5rem; }
+  .ui-control:has([aria-invalid="true"]), .ui-field:has(> .ui-field-error:not(:empty)) .ui-control { border-color: var(--danger); background: var(--danger-surface); }
+  .ui-field-error { min-block-size: 1.25rem; margin-block: .25rem 0; color: var(--danger); font-size: .8125rem; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+  .ui-text-link { color: var(--deep-purple); font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .ui-text-link:hover { text-decoration-thickness: 2px; }
+}
+
+/* Patterns promoted from the admin interface. Legacy selectors are scoped so
+   existing rendering/event code can keep its classes and behavior unchanged. */
+@layer bn-components {
+  :where(.ui-input, .ui-select, .admin-page .form-input, .admin-page .form-select) { min-inline-size: 0; min-block-size: 48px; padding: .65rem 1rem; border: 1px solid var(--control-border); border-radius: var(--radius-control); background-color: var(--paper); color: var(--ink); font: inherit; font-size: max(1rem, 1em); line-height: 1.5; caret-color: var(--deep-purple); transition: border-color .2s ease, background-color .2s ease; }
+  :where(.ui-input, .admin-page .form-input)::placeholder { color: var(--muted); opacity: 1; }
+  :where(.ui-input, .ui-select, .admin-page .form-input, .admin-page .form-select):hover:not(:disabled) { border-color: var(--deep-purple); }
+  :where(.ui-input, .ui-select, .admin-page .form-input, .admin-page .form-select):focus { outline: 3px solid var(--deep-purple); outline-offset: 3px; border-color: var(--deep-purple); }
+  :where(.ui-input, .ui-select, .admin-page .form-input, .admin-page .form-select):user-invalid { border-color: var(--danger); background-color: var(--danger-surface); }
+  :where(.ui-input, .ui-select, .admin-page .form-input, .admin-page .form-select):disabled { opacity: .65; cursor: not-allowed; }
+  :where(.ui-status, .admin-page .status-badge) { display: inline-flex; align-items: center; justify-content: center; padding: .35rem .85rem; border: 1px solid currentColor; border-radius: var(--radius-pill); font: 700 .8125rem/1.5 var(--body); white-space: nowrap; }
+  :where(.ui-status[data-state="pending"], .admin-page .status-badge--pending) { background: var(--pending-surface); color: var(--pending); }
+  :where(.ui-status[data-state="completed"], .admin-page .status-badge--completed) { background: var(--positive-surface); color: var(--positive); }
+  :where(.ui-status[data-state="cancelled"], .admin-page .status-badge--cancelled) { background: var(--danger-surface); color: var(--danger); }
+  :where(.ui-segmented, .admin-page .segmented-control) { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--pale-lavender); }
+  :where(.ui-segmented > button, .admin-page .segmented-control__btn) { min-block-size: 48px; padding: .55rem .85rem; border: 1px solid transparent; border-radius: var(--radius-pill); background: transparent; color: var(--deep-purple); font: 700 .8125rem/1.5 var(--body); transition: background-color .2s ease, border-color .2s ease; }
+  :where(.ui-segmented > button, .admin-page .segmented-control__btn):hover:not(:disabled) { background: var(--paper); }
+  :where(.ui-segmented > button, .admin-page .segmented-control__btn)[aria-pressed="true"] { border-color: var(--ink); background: var(--cream-wash) var(--cream); color: var(--deep-purple); box-shadow: 0 2px 1px var(--ink); }
+  :where(.ui-table, .admin-page .orders-table) { inline-size: 100%; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
+  :where(.ui-table, .admin-page .orders-table) thead { background: var(--purple-wash) var(--purple); color: var(--ink); }
+  :where(.ui-table, .admin-page .orders-table) th { padding: 1rem; text-align: inherit; font-size: .875rem; font-weight: 700; white-space: nowrap; }
+  :where(.ui-table, .admin-page .orders-table) td { padding: 1rem; font-size: .875rem; font-weight: 500; vertical-align: middle; }
+  :where(.ui-table, .admin-page .orders-table) tbody tr:not(:last-child) td { border-block-end: 1px solid var(--line); }
+  :where(.ui-table, .admin-page .orders-table) tbody tr { transition: background-color .15s ease; }
+  :where(.ui-table, .admin-page .orders-table) tbody tr:is(:hover, :focus-within) { background: var(--pale-lavender); }
+  :where(.ui-switch, .admin-page .switch) { position: relative; display: inline-block; flex-shrink: 0; inline-size: 52px; block-size: 48px; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; vertical-align: middle; }
+  :where(.ui-switch, .admin-page .switch)::before { content: ""; position: absolute; inset: 10px 0; border: 1px solid var(--muted); border-radius: inherit; background: var(--muted); transition: background-color .2s ease; }
+  :where(.ui-switch > span, .admin-page .switch__knob) { position: absolute; inset-block-start: 15px; inset-inline-start: 5px; inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--surface); transition: transform .2s var(--ease); }
+  :where(.ui-switch, .admin-page .switch)[aria-checked="true"]::before { background: var(--positive); border-color: var(--positive); }
+  :where(.ui-switch, .admin-page .switch)[aria-checked="true"] > span { transform: translateX(24px); }
+  :where(.ui-switch, .admin-page .switch):disabled { opacity: .6; cursor: wait; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  :where(.button, .ui-button, .admin-page .btn, .ui-input, .ui-select, .ui-segmented > button, .ui-table tbody tr, .ui-switch, .ui-switch > span) { transition: none; }
+}
+@media (forced-colors: active) {
+  :where(.button-primary, .ui-button, .ui-control) { background: Canvas; color: CanvasText; border-color: ButtonText; box-shadow: none; }
+  :focus-visible, .ui-control:focus-within { outline-color: Highlight; }
+  :where(.admin-page .btn, .ui-input, .ui-select, .admin-page .form-input, .admin-page .form-select, .ui-status, .admin-page .status-badge, .ui-segmented > button, .admin-page .segmented-control__btn) { background: Canvas; color: CanvasText; border-color: ButtonText; box-shadow: none; }
+  :where(.ui-table, .admin-page .orders-table) thead { background: Canvas; color: CanvasText; border-block-end: 2px solid CanvasText; }
+  :where(.ui-switch, .admin-page .switch)::before { background: Canvas; border-color: ButtonText; }
+  :where(.ui-switch > span, .admin-page .switch__knob) { background: ButtonText; }
+  :where(.ui-switch, .admin-page .switch)[aria-checked="true"]::before { background: Highlight; border-color: Highlight; }
+}

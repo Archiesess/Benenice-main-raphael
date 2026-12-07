@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benenice Admin – Menu Management</title>
+  <!-- Root page links: shared/styles/ owns the theme; homepage/assets/ owns the local fonts.
+       The unchanged logo is shared at shared/assets/images/benenice-wordmark.png (filename case matters).
+       Sidebar page links are root siblings; these asset folders are not backend routes. -->
+  <link rel="preload" href="shared/assets/fonts/blue-winter-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="shared/assets/fonts/poppins-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/styles/foundation.css?v=client-brand-1">
+  <link rel="stylesheet" href="shared/styles/admin.css?v=client-brand-1">
+</head>
+<body class="admin-page">
+
+  <!-- Sidebar Drawer -->
+  <aside class="sidebar" id="adminSidebar" aria-label="Admin navigation" inert>
+    <a href="#" class="sidebar__brand" aria-label="Benenice Home">
+      <img src="shared/assets/images/benenice-wordmark.png" alt="Benenice" class="sidebar__logo" />
+    </a>
+
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+        <li>
+          <a href="MenuManagement.html" class="sidebar__link sidebar__link--active" aria-current="page">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+            <span>Menu Management</span>
+          </a>
+        </li>
+        <li>
+          <a href="Order.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8.5 12a3.5 3.5 0 0 0 7 0"/></svg>
+            <span>Orders</span>
+          </a>
+        </li>
+        <li>
+          <a href="Report.html" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7M12 20V4M18 20V10"/></svg>
+            <span>Reports</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar__link">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Settings</span>
+          </a>
+        </li>
+        <li>
+        <a href="PickupSchedule.html" class="sidebar__link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Pick-up Schedule</span>
+        </a>
+        </li>
+      </ul>
+    </nav>
+
+    <a href="#" class="sidebar__logout" aria-label="Log out" title="Log out">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    </a>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell" id="appShell">
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="navbar__left">
+      <button type="button" class="navbar__icon-btn" id="sidebarToggle" aria-label="Open sidebar" aria-controls="adminSidebar" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a href="#" class="navbar__brand" aria-label="Benenice Home">
+        <img src="shared/assets/images/benenice-wordmark.png" alt="Benenice" class="navbar__logo" />
+      </a>
+    </div>
+
+    <div class="navbar__right">
+      <button type="button" class="navbar__icon-btn" aria-label="Notifications" title="Notifications (Placeholder)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </button>
+
+      <div class="navbar__profile" role="button" tabindex="0" title="Admin Menu (Placeholder)">
+        <div class="navbar__avatar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <span class="navbar__username">Admin</span>
+        <svg class="navbar__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="orders-page">
+
+    <!-- Header -->
+    <section class="orders-header">
+      <div class="orders-header__text">
+        <h1 class="orders-header__title">Menu Management</h1>
+        <p class="orders-header__subtitle">Add, update, or manage your menu.</p>
+      </div>
+      <div class="orders-header__actions">
+        <button type="button" id="refreshBtn" class="btn btn--outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+          <span>Refresh</span>
+        </button>
+        <button type="button" id="addMenuBtn" class="btn btn--primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Add Menu</span>
+        </button>
+      </div>
+    </section>
+
+    <p class="page-alert" id="pageAlert" role="alert" hidden></p>
+
+    <!-- Stat Cards -->
+    <section class="stats-grid" aria-label="Menu summary">
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--purple">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="total">–</span>
+          <span class="stat-card__label">Total Items</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--green">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="available">–</span>
+          <span class="stat-card__label">Available</span>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-card__icon stat-card__icon--red">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </div>
+        <div class="stat-card__info">
+          <span class="stat-card__value" data-stat="unavailable">–</span>
+          <span class="stat-card__label">Unavailable</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="filters-bar" aria-label="Menu filters">
+      <div class="search-box">
+        <svg class="search-box__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="menuSearch" class="form-input form-input--search" placeholder="Search items..." aria-label="Search menu items" />
+      </div>
+
+      <div class="filters-bar__dropdowns">
+        <select id="categoryFilter" class="form-select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="main">Main Dish</option>
+          <option value="pastry">Pastry</option>
+          <option value="pasta">Pasta</option>
+        </select>
+
+        <select id="statusFilter" class="form-select" aria-label="Filter by status">
+          <option value="all">All Status</option>
+          <option value="available">Available</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+      </div>
+    </section>
+
+<!-- Menu Table -->
+<section class="table-card">
+  <div class="table-responsive" tabindex="0" role="region" aria-label="Menu items table">
+    <table class="orders-table" id="menuTable" aria-label="Menu items">
+      <colgroup>
+        <col style="width: 28%;">
+        <col style="width: 18%;">
+        <col style="width: 16%;">
+        <col style="width: 20%;">
+        <col style="width: 18%;">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Category</th>
+          <th scope="col">Price</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="menuTableBody" aria-live="polite"></tbody>
+    </table>
+  </div>
+</section>
+
+  </main>
+  </div>
+
+  <!-- Menu Details / Add Menu Modal -->
+  <dialog class="modal" id="menuModal" aria-labelledby="menuModalTitle" tabindex="-1">
+    <div class="modal__panel">
+      <header class="modal__header">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <h2 class="modal__title" id="menuModalTitle">Menu Details</h2>
+        <button type="button" class="modal__close" id="modalClose" aria-label="Close modal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <form id="menuForm">
+          <fieldset id="menuFormFields" style="border: 0; min-width: 0;">
+            <input type="file" id="itemImage" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            <button type="button" class="image-upload" id="imageUpload">
+              <img class="image-upload__preview" id="imagePreview" alt="Selected menu image preview" hidden />
+              <span class="image-upload__placeholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </span>
+              <span class="image-upload__badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span id="imageBadgeText">Add Image</span>
+              </span>
+            </button>
+
+            <div class="menu-form">
+              <div class="menu-form__field">
+                <label class="menu-form__label" for="itemName">Item Name</label>
+                <input class="form-input" id="itemName" name="name" type="text" maxlength="100" required placeholder="e.g. Pork Sisig" />
+              </div>
+
+              <div class="menu-form__row">
+                <div class="menu-form__field">
+                  <label class="menu-form__label" for="itemPrice">Price (₱)</label>
+                  <input class="form-input" id="itemPrice" name="price" type="number" step="0.01" min="0" required placeholder="99.00" />
+                </div>
+                <div class="menu-form__field">
+                  <label class="menu-form__label" for="itemCategory">Category</label>
+                  <select class="form-select" id="itemCategory" name="category">
+                    <option value="main">Main Dish</option>
+                    <option value="pastry">Pastry</option>
+                    <option value="pasta">Pasta</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="menu-form__field">
+                <label class="menu-form__label" for="itemStatus">Status</label>
+                <select class="form-select" id="itemStatus" name="available">
+                  <option value="true">Available</option>
+                  <option value="false">Unavailable</option>
+                </select>
+              </div>
+
+              <div class="modal__actions">
+                <button type="submit" class="btn btn--primary btn--block" id="saveBtn">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg>
+                  <span id="saveBtnText">Save Changes</span>
+                </button>
+                <button type="button" class="btn btn--outline btn--block" id="deleteBtn">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+                  <span id="deleteBtnText">Delete Menu</span>
+                </button>
+                <p class="modal__message" id="modalMessage" role="alert"></p>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Custom Delete Confirmation Modal (DITO DAPAT SA LABAS NG #menuModal) -->
+  <dialog class="modal" id="confirmModal" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc" tabindex="-1">
+    <div class="modal__panel">
+      <header class="modal__header">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <h2 class="modal__title" id="confirmModalTitle">Delete Menu Item?</h2>
+        <button type="button" class="modal__close" id="confirmCloseBtn" aria-label="Cancel deletion">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="modal__body">
+        <p id="confirmModalDesc" style="font-size: 0.98rem; line-height: 1.55;">
+          Are you sure you want to delete this item? This action cannot be undone.
+        </p>
+
+        <div class="modal__actions" style="margin-top: 1.25rem;">
+          <button type="button" class="btn btn--primary btn--block" id="confirmYesBtn" style="background-color: var(--danger); border-color: var(--danger);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+            <span>Yes, Delete Item</span>
+          </button>
+          <button type="button" class="btn btn--outline btn--block" id="confirmCancelBtn">
+            <span>Cancel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+<template id="menuRowTemplate">
+  <tr>
+    <td class="orders-table__customer" data-field="name"></td>
+    <td data-field="category"></td>
+    <td class="orders-table__price" data-field="price"></td>
+    <td>
+      <div class="status-cell">
+        <button type="button" class="switch" role="switch" data-action="toggle"><span class="switch__knob"></span></button>
+        <span class="status-cell__label" data-field="status"></span>
+      </div>
+    </td>
+    <td>
+      <div class="row-actions">
+        <button type="button" class="btn btn--primary btn--sm" data-action="edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.83 2.83 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="m15 5 4 4"/></svg><span>Edit</span></button>
+        <button type="button" class="btn btn--outline btn--sm" data-action="delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg><span>Delete</span></button>
+      </div>
+    </td>
+  </tr>
+</template>
+
+  <script>
+// Backend handoff: this root page keeps its existing inline controller and DOM IDs.
+// Relative page links use root sibling filenames; browser storage keys are shared by origin.
+// Customer menu/cart demo state is separate from these admin localStorage records.
+'use strict';
+
+/* ==========================================================================
+   1. CONSTANTS
+   ========================================================================== */
+const CATEGORY_LABELS = { main: 'Main Dish', pastry: 'Pastry', pasta: 'Pasta' };
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MENU_STORAGE_KEY = 'benenice_menu';
+
+/* ==========================================================================
+   2. DATA SERVICE LAYER
+   The only section to edit when connecting a backend. No DOM code here.
+
+   Every function is async, resolves with clean data, and throws on failure.
+   The '/api/menu' URLs are placeholders: match them to your real routes.
+
+   To go live, in each function: delete the PLACEHOLDER line and uncomment
+   the TODO code.
+
+   Item shape:
+   { id, name, category, price, available, image_url, created_at, updated_at }
+
+   Input for create/update:
+   { name, category, price, available, imageFile }   // imageFile: File | null
+   ========================================================================== */
+
+/* ----- Shared helpers ----- */
+
+// PHP/MySQL often returns numbers and booleans as strings ("99.00", "0"),
+// so every record from a server passes through here.
+function normalizeItem(raw) {
+  return {
+    id: Number(raw.id),
+    name: String(raw.name),
+    category: String(raw.category),
+    price: Number(raw.price),
+    available: [true, 1, '1'].includes(raw.available),
+    image_url: raw.image_url || null,
+    created_at: raw.created_at ?? null,
+    updated_at: raw.updated_at ?? null,
+  };
+}
+
+// For real requests. Throws on network errors and non-2xx responses.
+async function apiRequest(url, options = {}) {
+  const response = await fetch(url, {
+    credentials: 'same-origin',
+    ...options,
+    headers: { Accept: 'application/json', ...options.headers },
+  });
+  if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+  return response.status === 204 ? null : response.json();
+}
+
+// For real uploads. Do not set Content-Type: the browser adds the boundary.
+function buildMenuFormData({ name, category, price, available, imageFile }) {
+  const formData = new FormData();
+  formData.append('name', name);
+  formData.append('category', category);
+  formData.append('price', price.toFixed(2));
+  formData.append('available', available ? '1' : '0');
+  if (imageFile) formData.append('image', imageFile); // omitted = keep current image
+  return formData;
+}
+
+/* ----- LocalStorage persistence (shared with Order.html and Report.html) ----- */
+
+function readStoredMenu() {
+  try {
+    const raw = localStorage.getItem(MENU_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.map(normalizeItem) : [];
+  } catch (error) {
+    console.error(`Failed to read ${MENU_STORAGE_KEY} from localStorage:`, error);
+    return [];
+  }
+}
+
+function writeStoredMenu(items) {
+  localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(items));
+}
+
+/* ----- CRUD services ----- */
+
+// Replace the CRUD service functions in this section when a real catalog backend is ready.
+// The commented /api/menu URLs are examples only; no such endpoint is implemented here.
+// Keep normalized item fields consumed by the renderers. image_url is used as a browser URL;
+// relative image URLs resolve from this root HTML page, not from the backend source folder.
+async function fetchMenuItems() {
+  // To connect a backend later, replace with:
+  // const rows = await apiRequest('/api/menu');
+  // return rows.map(normalizeItem);
+  return readStoredMenu();
+}
+
+async function createMenuItem(data) {
+  // To connect a backend later, replace with:
+  // const row = await apiRequest('/api/menu', { method: 'POST', body: buildMenuFormData(data) });
+  // return normalizeItem(row);
+  const items = readStoredMenu();
+  const nextId = items.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+  const now = new Date().toISOString();
+  const imageUrl = data.imageFile ? await readFileAsDataURL(data.imageFile) : null;
+
+  const created = normalizeItem({
+    id: nextId,
+    name: data.name,
+    category: data.category,
+    price: Number(data.price),
+    available: Boolean(data.available),
+    image_url: imageUrl,
+    created_at: now,
+    updated_at: now,
+  });
+
+  writeStoredMenu([...items, created]);
+  return created;
+}
+
+async function updateMenuItem(id, data) {
+  // To connect a backend later, replace with:
+  // const row = await apiRequest(`/api/menu/${id}`, { method: 'POST', body: buildMenuFormData(data) });
+  // return normalizeItem(row);
+  const items = readStoredMenu();
+  const existing = items.find((item) => item.id === id);
+  if (!existing) throw new Error('Menu item not found');
+
+  const imageUrl = data.imageFile ? await readFileAsDataURL(data.imageFile) : existing.image_url;
+  const updated = normalizeItem({
+    ...existing,
+    name: data.name,
+    category: data.category,
+    price: Number(data.price),
+    available: Boolean(data.available),
+    image_url: imageUrl,
+    updated_at: new Date().toISOString(),
+  });
+
+  writeStoredMenu(items.map((item) => (item.id === id ? updated : item)));
+  return updated;
+}
+
+async function toggleItemAvailability(id, available) {
+  // To connect a backend later, replace with:
+  // const row = await apiRequest(`/api/menu/${id}/availability`, {
+  //   method: 'PATCH',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({ available }),
+  // });
+  // return normalizeItem(row);
+  const items = readStoredMenu();
+  const existing = items.find((item) => item.id === id);
+  if (!existing) throw new Error('Menu item not found');
+
+  const updated = normalizeItem({
+    ...existing,
+    available: Boolean(available),
+    updated_at: new Date().toISOString(),
+  });
+
+  writeStoredMenu(items.map((item) => (item.id === id ? updated : item)));
+  return updated;
+}
+
+async function deleteMenuItem(id) {
+  // To connect a backend later, replace with:
+  // await apiRequest(`/api/menu/${id}`, { method: 'DELETE' });
+  // return;
+  const items = readStoredMenu();
+  writeStoredMenu(items.filter((item) => item.id !== id));
+}
+
+/* ==========================================================================
+   3. FORMATTING & UTILITIES
+   ========================================================================== */
+const pesoFormat = new Intl.NumberFormat('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const formatPeso = (amount) => `₱${pesoFormat.format(amount)}`;
+
+function createElement(tag, className = '', text = '') {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+// Used for the image preview in the form.
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ==========================================================================
+   4. UI / DOM INITIALIZATION
+   ========================================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (id) => document.getElementById(id);
+
+  const searchInput = $('menuSearch');
+  const categoryFilter = $('categoryFilter');
+  const statusFilter = $('statusFilter');
+  const refreshBtn = $('refreshBtn');
+  const addBtn = $('addMenuBtn');
+  const tableBody = $('menuTableBody');
+  const rowTemplate = $('menuRowTemplate');
+  const pageAlert = $('pageAlert');
+
+  const modal = $('menuModal');
+  const form = $('menuForm');
+  const formFields = $('menuFormFields');
+  const modalClose = $('modalClose');
+  const modalMessage = $('modalMessage');
+  const nameInput = $('itemName');
+  const priceInput = $('itemPrice');
+  const categoryInput = $('itemCategory');
+  const statusInput = $('itemStatus');
+  const imageInput = $('itemImage');
+  const imageUpload = $('imageUpload');
+  const imagePreview = $('imagePreview');
+  const imageBadgeText = $('imageBadgeText');
+  const saveBtn = $('saveBtn');
+  const saveBtnText = $('saveBtnText');
+  const deleteBtn = $('deleteBtn');
+  const deleteBtnText = $('deleteBtnText');
+
+  const confirmModal = $('confirmModal');
+  const confirmModalDesc = $('confirmModalDesc');
+  const confirmYesBtn = $('confirmYesBtn');
+  const confirmCancelBtn = $('confirmCancelBtn');
+  const confirmCloseBtn = $('confirmCloseBtn');
+
+  function showConfirmDelete(itemName) {
+    return new Promise((resolve) => {
+      confirmModalDesc.innerHTML = `Are you sure you want to delete <strong>${itemName}</strong>? This action cannot be undone.`;
+
+      const cleanup = (result) => {
+        confirmYesBtn.removeEventListener('click', onConfirm);
+        confirmCancelBtn.removeEventListener('click', onCancel);
+        confirmCloseBtn.removeEventListener('click', onCancel);
+        confirmModal.removeEventListener('cancel', onCancel);
+        confirmModal.removeEventListener('click', onBackdropClick);
+        if (confirmModal.open) confirmModal.close();
+        resolve(result);
+      };
+
+      const onConfirm = () => cleanup(true);
+      const onCancel = (e) => {
+        if (e) e.preventDefault();
+        cleanup(false);
+      };
+      const onBackdropClick = (e) => {
+        if (e.target === confirmModal) cleanup(false);
+      };
+
+      confirmYesBtn.addEventListener('click', onConfirm);
+      confirmCancelBtn.addEventListener('click', onCancel);
+      confirmCloseBtn.addEventListener('click', onCancel);
+      confirmModal.addEventListener('cancel', onCancel);
+      confirmModal.addEventListener('click', onBackdropClick);
+
+      confirmModal.showModal();
+      confirmCancelBtn.focus(); // Safer default focus on Cancel
+    });
+  }
+
+  /* ----- UI state ----- */
+  let menuItems = [];
+  let loadState = 'loading';     // 'loading' | 'ready' | 'error'
+  let isLoading = false;
+  const pendingIds = new Set();  // rows with a request in progress
+  let activeItemId = null;       // null = adding a new item
+  let selectedImageFile = null;
+  let previewToken = 0;          // ignores late FileReader results
+  let isSaving = false;
+  let lastFocus = null;          // { id, action } to restore after the modal closes
+
+  const findItem = (id) => menuItems.find((item) => item.id === id);
+  const replaceItem = (saved) => {
+    menuItems = menuItems.map((item) => (item.id === saved.id ? saved : item));
+  };
+  const removeItem = (id) => {
+    menuItems = menuItems.filter((item) => item.id !== id);
+  };
+
+  /* ----- Rendering ----- */
+  function renderStats() {
+    const available = menuItems.filter((item) => item.available).length;
+    const counts = {
+      total: menuItems.length,
+      available,
+      unavailable: menuItems.length - available,
+    };
+    document.querySelectorAll('[data-stat]').forEach((element) => {
+      element.textContent = loadState === 'ready' ? counts[element.dataset.stat] : '–';
+    });
+  }
+
+  function getVisibleItems() {
+    const query = searchInput.value.toLowerCase().trim();
+    return menuItems.filter((item) => {
+      const matchesSearch = item.name.toLowerCase().includes(query);
+      const matchesCategory = categoryFilter.value === 'all' || item.category === categoryFilter.value;
+      const matchesStatus =
+        statusFilter.value === 'all' ||
+        item.available === (statusFilter.value === 'available');
+      return matchesSearch && matchesCategory && matchesStatus;
+    });
+  }
+
+  function showTableMessage(message, isError = false) {
+    const row = createElement('tr', `orders-table__state${isError ? ' orders-table__state--error' : ''}`);
+    const cell = createElement('td', '', message);
+    cell.colSpan = 5;
+    row.append(cell);
+    tableBody.replaceChildren(row);
+  }
+
+  function createRow(item) {
+    const row = rowTemplate.content.firstElementChild.cloneNode(true);
+    const pending = pendingIds.has(item.id);
+    row.dataset.id = item.id;
+    row.setAttribute('aria-busy', String(pending));
+
+    row.querySelector('[data-field="name"]').textContent = item.name;
+    row.querySelector('[data-field="category"]').textContent = CATEGORY_LABELS[item.category] ?? item.category;
+    row.querySelector('[data-field="price"]').textContent = formatPeso(item.price);
+    row.querySelector('[data-field="status"]').textContent = item.available ? 'Available' : 'Unavailable';
+
+    const toggle = row.querySelector('[data-action="toggle"]');
+    toggle.setAttribute('aria-checked', String(item.available));
+    toggle.setAttribute('aria-label', `${item.name} availability`);
+    row.querySelector('[data-action="edit"]').setAttribute('aria-label', `Edit ${item.name}`);
+    row.querySelector('[data-action="delete"]').setAttribute('aria-label', `Delete ${item.name}`);
+    row.querySelectorAll('button').forEach((button) => { button.disabled = pending; });
+    return row;
+  }
+
+  function renderTable() {
+    if (loadState === 'loading') return showTableMessage('Loading menu items…');
+    if (loadState === 'error') {
+      return showTableMessage('Could not load the menu. Click Refresh to try again.', true);
+    }
+    const visible = getVisibleItems();
+    if (!visible.length) {
+      return showTableMessage(menuItems.length ? 'No menu items match your search or filters.' : 'No menu items yet.');
+    }
+    tableBody.replaceChildren(...visible.map(createRow));
+  }
+
+  // Re-rendering replaces the buttons, so keyboard focus is put back by id.
+  function focusRowControl(id, action) {
+    const button = tableBody.querySelector(`tr[data-id="${id}"] [data-action="${action}"]`);
+    (button && !button.disabled ? button : searchInput).focus();
+  }
+
+  function render() {
+    const focused = document.activeElement;
+    const focusedRow = tableBody.contains(focused) ? focused.closest('tr[data-id]') : null;
+    const focusInfo = focusedRow && { id: focusedRow.dataset.id, action: focused.dataset.action };
+
+    renderStats();
+    renderTable();
+    refreshBtn.disabled = loadState === 'loading' || pendingIds.size > 0;
+    addBtn.disabled = loadState !== 'ready';
+
+    if (focusInfo) focusRowControl(focusInfo.id, focusInfo.action);
+  }
+
+  function showPageError(message) {
+    pageAlert.textContent = message;
+    pageAlert.hidden = !message;
+  }
+
+  async function loadMenu() {
+    if (isLoading) return;
+    isLoading = true;
+
+    // Disabling a focused button drops focus, so remember where it was.
+    const refreshHadFocus = document.activeElement === refreshBtn;
+    refreshBtn.setAttribute('aria-busy', 'true');
+    loadState = 'loading';
+
+    try {
+      showPageError('');
+      render(); // also disables Refresh and Add Menu
+      menuItems = await fetchMenuItems();
+      loadState = 'ready';
+    } catch (error) {
+      console.error('Failed to load menu items:', error);
+      menuItems = [];
+      loadState = 'error';
+    } finally {
+      isLoading = false;
+      refreshBtn.removeAttribute('aria-busy');
+      render();
+      // Restore focus only if the user has not moved it somewhere else.
+      if (refreshHadFocus && document.activeElement === document.body) refreshBtn.focus();
+    }
+  }
+
+  /* ----- Row actions ----- */
+  async function handleToggle(id) {
+    const item = findItem(id);
+    if (!item || pendingIds.has(id)) return;
+
+    pendingIds.add(id);
+    showPageError('');
+    render();
+    try {
+      replaceItem(await toggleItemAvailability(id, !item.available));
+    } catch (error) {
+      console.error('Failed to change availability:', error);
+      showPageError(`Could not change the availability of ${item.name}. Please try again.`);
+    } finally {
+      pendingIds.delete(id);
+      render();
+      if (!modal.open && document.activeElement === searchInput) focusRowControl(id, 'toggle');
+    }
+  }
+
+  async function handleRowDelete(id) {
+    const item = findItem(id);
+    if (!item || pendingIds.has(id)) return;
+
+    const confirmed = await showConfirmDelete(item.name);
+    if (!confirmed) return;
+
+    pendingIds.add(id);
+    showPageError('');
+    render();
+    try {
+      await deleteMenuItem(id);
+      removeItem(id);
+    } catch (error) {
+      console.error('Failed to delete menu item:', error);
+      showPageError(`Could not delete ${item.name}. Please try again.`);
+    } finally {
+      pendingIds.delete(id);
+      render();
+      if (findItem(id) && document.activeElement === searchInput) focusRowControl(id, 'delete');
+    }
+  }
+
+  /* ----- Modal ----- */
+  function setImagePreview(src) {
+    if (src) imagePreview.src = src;
+    else imagePreview.removeAttribute('src');
+    imagePreview.hidden = !src;
+    imageUpload.classList.toggle('has-image', Boolean(src));
+    imageBadgeText.textContent = src ? 'Change Image' : 'Add Image';
+  }
+
+  // action: 'save' | 'delete' | null
+  function setSaving(action) {
+    isSaving = action !== null;
+    formFields.disabled = isSaving;
+    modalClose.disabled = isSaving;
+    form.setAttribute('aria-busy', String(isSaving));
+    saveBtn.setAttribute('aria-busy', String(action === 'save'));
+    deleteBtn.setAttribute('aria-busy', String(action === 'delete'));
+
+    const idleSaveText = activeItemId === null ? 'Add Item' : 'Save Changes';
+    saveBtnText.textContent = action === 'save'
+      ? (activeItemId === null ? 'Adding…' : 'Saving…')
+      : idleSaveText;
+    deleteBtnText.textContent = action === 'delete' ? 'Deleting…' : 'Delete Menu';
+  }
+
+  function openModal(item = null) {
+    activeItemId = item?.id ?? null;
+    selectedImageFile = null;
+    previewToken += 1;
+    form.reset();
+    modalMessage.textContent = '';
+
+    $('menuModalTitle').textContent = item ? 'Menu Details' : 'Add Menu';
+    deleteBtn.hidden = !item;
+    if (item) {
+      nameInput.value = item.name;
+      priceInput.value = item.price;
+      categoryInput.value = item.category;
+      statusInput.value = String(item.available);
+    }
+    setImagePreview(item?.image_url ?? '');
+    setSaving(null);
+
+    modal.showModal();
+    modal.querySelector('.modal__body').scrollTop = 0;
+    nameInput.focus();
+  }
+
+  function closeModal() {
+    if (!isSaving) modal.close();
+  }
+
+  async function handleImageChange() {
+    const file = imageInput.files[0];
+    imageInput.value = ''; // allows picking the same file again
+    if (!file) return;
+
+    // Convenience checks only. The server must validate uploads again.
+    if (!IMAGE_TYPES.includes(file.type)) {
+      modalMessage.textContent = 'Choose a JPG, PNG, WebP, or GIF image.';
+      return;
+    }
+    if (file.size > MAX_IMAGE_BYTES) {
+      modalMessage.textContent = 'The image must be 5 MB or smaller.';
+      return;
+    }
+
+    const token = ++previewToken;
+    try {
+      const dataUrl = await readFileAsDataURL(file);
+      if (token !== previewToken) return;
+      selectedImageFile = file;
+      setImagePreview(dataUrl);
+      modalMessage.textContent = '';
+    } catch (error) {
+      console.error('Failed to read image:', error);
+      if (token === previewToken) modalMessage.textContent = 'Could not read that image. Try another file.';
+    }
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (isSaving) return;
+
+    const data = {
+      name: nameInput.value.trim(),
+      category: categoryInput.value,
+      price: Number(priceInput.value),
+      available: statusInput.value === 'true',
+      imageFile: selectedImageFile,
+    };
+    if (!data.name || priceInput.value === '' || !Number.isFinite(data.price) || data.price < 0) {
+      modalMessage.textContent = 'Enter an item name and a price of 0 or more.';
+      return;
+    }
+
+    const id = activeItemId;
+    modalMessage.textContent = '';
+    setSaving('save');
+    modal.focus(); // the form is now disabled, so keep focus in the dialog
+    try {
+      if (id === null) {
+        menuItems = [...menuItems, await createMenuItem(data)];
+      } else {
+        replaceItem(await updateMenuItem(id, data));
+      }
+      showPageError('');
+      render();
+      setSaving(null);
+      modal.close();
+    } catch (error) {
+      console.error('Failed to save menu item:', error);
+      setSaving(null);
+      modalMessage.textContent = 'Could not save this item. Please try again.';
+      saveBtn.focus();
+    }
+  }
+
+    async function handleModalDelete() {
+    const item = findItem(activeItemId);
+    if (!item || isSaving) return;
+
+    const confirmed = await showConfirmDelete(item.name);
+    if (!confirmed) return;
+
+    modalMessage.textContent = '';
+    setSaving('delete');
+    modal.focus();
+    try {
+      await deleteMenuItem(item.id);
+      removeItem(item.id);
+      showPageError('');
+      render();
+      setSaving(null);
+      modal.close();
+    } catch (error) {
+      console.error('Failed to delete menu item:', error);
+      setSaving(null);
+      modalMessage.textContent = 'Could not delete this item. Please try again.';
+      deleteBtn.focus();
+    }
+  }
+
+  /* ----- Event listeners ----- */
+  searchInput.addEventListener('input', renderTable);
+  categoryFilter.addEventListener('change', renderTable);
+  statusFilter.addEventListener('change', renderTable);
+  refreshBtn.addEventListener('click', loadMenu);
+
+  addBtn.addEventListener('click', () => {
+    lastFocus = null;
+    openModal();
+  });
+
+  tableBody.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const id = Number(button.closest('tr').dataset.id);
+    const { action } = button.dataset;
+
+    if (action === 'toggle') handleToggle(id);
+    if (action === 'delete') handleRowDelete(id);
+    if (action === 'edit') {
+      const item = findItem(id);
+      if (!item) return;
+      lastFocus = { id, action };
+      openModal(item);
+    }
+  });
+
+  imageUpload.addEventListener('click', () => imageInput.click());
+  imageInput.addEventListener('change', handleImageChange);
+  form.addEventListener('submit', handleSubmit);
+  deleteBtn.addEventListener('click', handleModalDelete);
+
+  // Close with ×, backdrop click, or Escape. All are blocked while saving.
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeModal();
+  });
+  modal.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isSaving) event.preventDefault();
+  });
+  modal.addEventListener('cancel', (event) => {
+    if (isSaving) event.preventDefault();
+  });
+  modal.addEventListener('close', () => {
+    // Some browsers force-close on a repeated Escape; keep an active save visible.
+    if (isSaving) {
+      modal.showModal();
+      modal.focus();
+      return;
+    }
+    previewToken += 1;
+    if (lastFocus) focusRowControl(lastFocus.id, lastFocus.action);
+    else addBtn.focus();
+  });
+
+  // Sidebar Controls
+  const sidebar = $('adminSidebar');
+  const sidebarToggle = $('sidebarToggle');
+  const appShell = $('appShell');
+  const compactScreen = window.matchMedia('(max-width: 1024px)');
+  const isSidebarOpen = () => document.body.classList.contains('sidebar-open');
+
+  function syncSidebar() {
+    const open = isSidebarOpen();
+    sidebar.inert = !open;
+    appShell.inert = open && compactScreen.matches;
+    sidebarToggle.setAttribute('aria-expanded', String(open));
+    sidebarToggle.setAttribute('aria-label', open ? 'Close sidebar' : 'Open sidebar');
+  }
+
+  function setSidebar(open) {
+    const focusWasInside = sidebar.contains(document.activeElement);
+    document.body.classList.toggle('sidebar-open', open);
+    syncSidebar();
+    if (open && compactScreen.matches) {
+      sidebar.querySelector('.sidebar__link--active').focus();
+    } else if (!open && (focusWasInside || compactScreen.matches)) {
+      sidebarToggle.focus();
+    }
+  }
+
+  sidebarToggle.addEventListener('click', () => setSidebar(!isSidebarOpen()));
+  $('sidebarBackdrop').addEventListener('click', () => setSidebar(false));
+  compactScreen.addEventListener('change', syncSidebar);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isSidebarOpen() && !modal.open) setSidebar(false);
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === MENU_STORAGE_KEY) loadMenu();
+  });
+
+  loadMenu();
+});
+  </script>
+</body>
+</html>

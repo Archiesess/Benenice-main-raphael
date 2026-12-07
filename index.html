@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Get to know Benenice. Explore savory meals and sweet treats, with pickup at PUP Lagoon and delivery within campus.">
+  <meta name="theme-color" content="#B494F9">
+  <title>Home | Benenice</title>
+  <link rel="icon" href="homepage/assets/images/sparkle.webp" type="image/webp">
+  <link rel="preload" href="shared/assets/fonts/blue-winter-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="shared/assets/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="shared/styles/foundation.css?v=client-brand-1">
+  <link rel="stylesheet" href="shared/styles/auth.css?v=client-brand-1">
+  <link rel="stylesheet" href="homepage/styles.css?v=client-brand-pillfocus-9">
+  <link rel="stylesheet" href="menu/menu.css?v=focus-ring-2">
+  <link rel="stylesheet" href="cart/cart.css?v=focus-ring-2">
+  <link rel="stylesheet" href="auth/auth_popup.css?v=client-brand-1">
+  <script src="homepage/homepage_script.js?v=scroll-nav-2" defer></script>
+  <script src="homepage/hero_food_script.js?v=hero-food-fade-4" defer></script>
+  <script src="menu/menu_catalog_script.js?v=menu-1" defer></script>
+  <script src="menu/cart_state_script.js?v=menu-1" defer></script>
+  <script src="cart/cart_preview_script.js?v=cart-preview-1" defer></script>
+  <script src="menu/menu_popup_script.js?v=cart-menu-navigation-2" defer></script>
+  <script src="auth/auth_forms_script.js?v=auth-popup-1" defer></script>
+  <script src="auth/auth_popup_script.js?v=auth-popup-2" defer></script>
+  <script src="auth/session_nav_script.js?v=session-nav-1" defer></script>
+</head>
+<body id="home">
+  <header class="site-header">
+    <a class="skip-link" href="#welcome">Skip to content</a>
+    <div class="header-inner container">
+      <a class="brand" href="#home" aria-label="Benenice home">
+        <img src="homepage/assets/images/wordmark.webp" alt="Benenice" width="700" height="231">
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="site-menu" aria-expanded="false" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span>Menu</span>
+        </button>
+        <ul class="site-menu" id="site-menu">
+          <li><a href="#home" aria-current="page">Home</a></li>
+          <li><button type="button" data-open-menu disabled>Our menu</button></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions" aria-label="Account and cart">
+        <a class="header-login" href="login.html" data-open-auth="login">Log in</a>
+        <button class="header-cart" type="button" data-open-cart aria-label="Cart, 0 items" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h2l3 12h11l2-8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="header-cart-label">Cart</span><span class="header-cart-count" data-cart-count aria-hidden="true">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <noscript><p class="preview-note">Enable JavaScript to open the menu popup. You can still browse the food photos below.</p></noscript>
+  <main>
+    <section class="hero">
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <h1 id="welcome" tabindex="-1"><span>Your next</span><span>nice bite.</span></h1>
+          <p>From savory rice meals to something sweet. Make room for a Benenice break.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-open-menu disabled>Explore our menu</button>
+            <a class="text-link" href="#about">Meet Benenice</a>
+          </div>
+          <p class="hero-location">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            PUP Lagoon pickup · On-campus delivery
+          </p>
+        </div>
+        <figure class="hero-art" id="hero-food-rotator" data-presentation="cutout" aria-label="Featured food">
+          <div class="hero-food-stage">
+            <div class="food-backdrop" aria-hidden="true"></div>
+            <a class="hero-food-link" href="#our-menu" data-open-menu aria-label="Open menu, featuring Pork Sisig" aria-describedby="hero-food-help" draggable="false">
+              <span class="hero-food-window">
+                <img class="hero-food" draggable="false" data-presentation="cutout" src="menu/Benenice Images(Food)/Sisig-Remove.png" alt="Pork sisig, rice, fried egg, chili and calamansi in a kraft bowl, isolated on a transparent background" width="1312" height="1199" fetchpriority="high">
+              </span>
+              <span class="hero-food-unavailable" hidden>Food photo unavailable. Explore our menu.</span>
+              <span class="hero-food-hint">View menu <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            </a>
+            <div class="hero-food-controls" role="group" aria-label="Featured food slideshow controls" hidden>
+              <button type="button" data-hero-previous aria-label="Previous food"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+              <button type="button" data-hero-next aria-label="Next food"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+            </div>
+            <img class="hero-sparkle sparkle-one" src="homepage/assets/images/sparkle.webp" alt="" width="160" height="160">
+            <img class="hero-sparkle sparkle-two" src="homepage/assets/images/sparkle.webp" alt="" width="160" height="160">
+            <div class="mascot-sticker"><img class="mascots" src="homepage/assets/images/mascots.webp?v=full-body-1" alt="Benenice’s two smiling mascots sharing a high five" width="800" height="904"></div>
+          </div>
+          <figcaption>
+            <span id="hero-food-caption">Pork sisig. A rice-meal kind of mood.</span>
+            <span class="hero-food-meta" hidden><span class="hero-swipe-hint">Swipe to browse</span><span class="hero-food-count" aria-hidden="true">1 / 6</span></span>
+          </figcaption>
+          <p class="hero-food-help" id="hero-food-help">Swipe left or right to change food. With keyboard focus, use the Left and Right arrow keys. Press Enter or tap the picture to open the menu.</p>
+          <p class="hero-food-status" role="status"></p>
+        </figure>
+      </div>
+    </section>
+
+    <div class="benefits">
+      <ul class="container benefits-list" role="list">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4c-9-1-15 3-15 9a6 6 0 0 0 6 6c6 0 10-6 9-15ZM4 21 15 10"/></svg><span>Fresh ingredients</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>Great taste</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Campus delivery</span></li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Made for your break</span></li>
+      </ul>
+    </div>
+
+    <section class="menu-section container" id="our-menu">
+      <div class="section-heading">
+        <h2><span>A little savory.</span><span class="handwritten">A little sweet.</span></h2>
+        <p>Rice meals, creamy pasta, and treats worth making room for. Get a taste of the Benenice lineup.</p>
+      </div>
+
+      <div class="menu-overview">
+        <article class="menu-category category-rice">
+          <div class="category-photos">
+            <a class="menu-photo category-main" href="menu/Benenice Images(Food)/Sisig-Remove.png" data-preview data-title="Pork Sisig" data-category="Rice meal" aria-label="View Pork Sisig photo">
+              <img src="menu/Benenice Images(Food)/Sisig-Remove.png" srcset="menu/Benenice Images(Food)/Sisig-Remove.png 480w, menu/Benenice Images(Food)/Sisig-Remove.png 960w" sizes="(max-width: 700px) 88vw, 31vw" alt="Pork sisig served with rice and egg" width="960" height="717" loading="lazy">
+              <svg class="photo-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+            </a>
+            <a class="menu-photo category-inset inset-first" href="menu/Benenice Images(Food)/Chicken-Poppers-remove.png" data-preview data-title="Chicken Poppers" data-category="Rice meal" aria-label="View Chicken Poppers photo">
+              <img src="menu/Benenice Images(Food)/Chicken-Poppers-remove.png" alt="Chicken poppers over yellow rice, topped with sauce" width="480" height="358" loading="lazy">
+            </a>
+            <a class="menu-photo category-inset inset-second" href="menu/Benenice Images(Food)/Pastil-remove.png" data-preview data-title="Chicken Pastil" data-category="Rice meal" aria-label="View Chicken Pastil photo">
+              <img src="menu/Benenice Images(Food)/Pastil-remove.png" alt="Chicken pastil and white rice on a banana leaf" width="480" height="358" loading="lazy">
+            </a>
+          </div>
+          <h3>Rice meals</h3>
+          <p>Chicken poppers, pork sisig, and chicken pastil. Find your rice-meal mood.</p>
+        </article>
+
+        <article class="menu-category category-pasta">
+          <div class="category-photos">
+            <a class="menu-photo category-main" href="menu/Benenice Images(Food)/Carbo-Remove.png" data-preview data-title="Carbonara" data-category="Pasta" aria-label="View Carbonara photo">
+              <img src="menu/Benenice Images(Food)/Carbo-Remove.png" srcset="menu/Benenice Images(Food)/Carbo-Remove.png 480w, menu/Benenice Images(Food)/Carbo-Remove.png 960w" sizes="(max-width: 700px) 88vw, 31vw" alt="Carbonara pasta with a creamy sauce" width="960" height="720" loading="lazy">
+              <svg class="photo-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+            </a>
+          </div>
+          <h3>Pasta</h3>
+          <p>A creamy carbonara moment. For the days when only pasta will do.</p>
+        </article>
+
+        <article class="menu-category category-sweets">
+          <div class="category-photos">
+            <a class="menu-photo category-main" href="menu/Benenice Images(Food)/Cookies-Remove.png" data-preview data-title="Cookies" data-category="Sweet treat" aria-label="View Cookies photo">
+              <img src="menu/Benenice Images(Food)/Cookies-Remove.png" srcset="menu/Benenice Images(Food)/Cookies-Remove.png 480w, menu/Benenice Images(Food)/Cookies-Remove.png 960w" sizes="(max-width: 700px) 88vw, 31vw" alt="A close-up of chocolate chip cookies" width="960" height="717" loading="lazy">
+              <svg class="photo-expand" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+            </a>
+            <a class="menu-photo category-inset inset-second" href="menu/Benenice Images(Food)/Cinnamon-roll.png" data-preview data-title="Cinnamon Roll" data-category="Sweet treat" aria-label="View Cinnamon Roll photo">
+              <img src="menu/Benenice Images(Food)/Cinnamon-roll.png" alt="Cinnamon rolls with icing" width="480" height="358" loading="lazy">
+            </a>
+          </div>
+          <h3>Sweet treats</h3>
+          <p>Cookies and cinnamon rolls. A sweet little ending, or a break all its own.</p>
+        </article>
+      </div>
+      <p class="preview-note">A look at our food. Prices, availability, and online ordering are not yet available.</p>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-inner container">
+        <figure class="about-photo"><img src="menu/Benenice Images(Food)/Chicken-Poppers.png" alt="Chicken poppers and rice on a sunlit table, ready for a food break" width="1200" height="671" loading="lazy"></figure>
+        <div class="about-copy">
+          <h2><span>A nice bite.</span><span class="handwritten">A campus break.</span></h2>
+          <p>Benenice brings rice meals, pasta, and sweet treats to your campus day. Between classes or catching up with friends, there’s a bite to make time for.</p>
+          <p>Made for the PUP community, and open to everyone.</p>
+          <a class="text-link" href="#contact">Find us on campus</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section container" id="contact">
+      <div class="visit-intro">
+        <h2><span class="handwritten">See you at</span><span>the Lagoon.</span></h2>
+        <p>Here’s how to enjoy your Benenice break.</p>
+      </div>
+      <div class="visit-options">
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><h3>Pick up at PUP Lagoon</h3><p>Our designated pickup point, right on campus.</p></div>
+        </article>
+        <article>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h12v12H2zM14 9h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <div><h3>Delivery within campus</h3><p>On-campus delivery is part of our service. Online ordering is still in development.</p></div>
+        </article>
+        <div class="contact-details">
+          <h3>Get in touch</h3>
+          <ul role="list">
+            <li><a class="contact-icon" href="tel:+639939017429" aria-label="Call Benenice at 0993 901 7429" title="Call 0993 901 7429">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.79a2 2 0 0 1-.45 2.11L8.09 9.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.34 1.83.58 2.79.7A2 2 0 0 1 22 16.92Z"/></svg>
+            </a></li>
+            <li><a class="contact-icon" href="mailto:beneniceofficial@gmail.com" aria-label="Email Benenice at beneniceofficial@gmail.com" title="Email beneniceofficial@gmail.com">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg>
+            </a></li>
+            <li><a class="contact-icon" href="https://www.facebook.com/profile.php?id=61594652702389" aria-label="Benenice on Facebook" title="Facebook">
+              <svg class="contact-icon-filled" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5C17 1.2 16 1 15 1c-4 0-6 2.4-6 6v2H6v4h3v9Z"/></svg>
+            </a></li>
+            <li><a class="contact-icon" href="https://www.instagram.com/beneniceofficial/" aria-label="Benenice on Instagram" title="Instagram">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <a class="brand footer-brand" href="#home" aria-label="Benenice home"><img src="homepage/assets/images/wordmark.webp" alt="Benenice" width="700" height="231" loading="lazy"></a>
+      <p>Good food. Great company.</p>
+      <a class="text-link" href="profile.html">My profile</a>
+      <a class="text-link" href="#home">Back to top</a>
+    </div>
+    <div class="footer-bottom container"><span>Benenice · PUP community</span><span>Homepage preview · Ordering coming later</span></div>
+  </footer>
+
+  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="dialog-title" closedby="any">
+    <div class="dialog-inner">
+      <form method="dialog" class="dialog-close-form"><button class="icon-button" aria-label="Close photo preview" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>
+      <div class="dialog-photo" id="dialog-photo"></div>
+      <div class="dialog-caption"><h1 id="dialog-title"></h1><p id="dialog-category"></p><p>Menu preview only. Prices and availability are still being confirmed.</p><form method="dialog"><button class="button button-primary">Back to menu</button></form></div>
+    </div>
+  </dialog>
+</body>
+</html>
